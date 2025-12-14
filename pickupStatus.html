@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pickup Status | UiTM Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#003366',
+                        secondary: '#8A2BE2',
+                        accent: '#DDA0DD',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .status-badge {
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+            color: white;
+        }
+        .status-PENDING { background: linear-gradient(45deg, #f39c12, #e67e22); }
+        .status-DELIVERED { background: linear-gradient(45deg, #27ae60, #2ecc71); }
+        .status-CANCELLED { background: linear-gradient(45deg, #e74c3c, #c0392b); }
+        .gradient-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            border-image: linear-gradient(45deg, #003366, #8A2BE2) 1;
+        }
+        .hover-lift {
+            transform: translateY(0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50 text-dark min-h-screen">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <nav class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <img src="https://images.seeklogo.com/logo-png/26/1/pusat-sukan-uitm-logo-png_seeklogo-264117.png" 
+                     alt="UiTM Logo" 
+                     class="h-10 w-auto" />
+                <span class="text-xl font-bold text-primary">UiTM Marketplace</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="index.html" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors hover-lift font-medium">
+                    <i class="fas fa-home mr-2"></i>Home
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <a href="checkNewPayments.html" class="inline-flex items-center gap-2 mb-6 px-4 py-2 bg-gray-200 text-dark rounded-lg hover:bg-gray-300 transition-colors hover-lift font-medium">
+            <i class="fas fa-arrow-left"></i> Back to Orders List
+        </a>
+
+        <!-- Prototype Controls -->
+        <div class="bg-white rounded-lg p-4 mb-6 shadow-sm">
+            <div class="flex flex-wrap gap-4 justify-center">
+                <button onclick="showState('pending')" 
+                        class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                    Show Pending Order
+                </button>
+                <button onclick="showState('delivered')" 
+                        class="px-4 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/90 transition-colors">
+                    Show Delivered Order
+                </button>
+            </div>
+        </div>
+
+        <!-- Pending State -->
+        <div id="pending-state" class="order-state">
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <!-- Header -->
+                <div class="bg-gradient-to-r from-primary to-secondary p-6">
+                    <h1 class="text-3xl font-bold text-white mb-2">
+                        <i class="fas fa-box mr-3"></i>Pickup Order #105
+                    </h1>
+                    <div class="status-badge status-PENDING text-lg">
+                        <i class="fas fa-person-booth mr-2"></i>WAITING FOR CUSTOMER PICKUP
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="p-6 space-y-6">
+                    <!-- Order Information -->
+                    <div class="gradient-card p-6 rounded-lg">
+                        <h2 class="text-xl font-bold text-primary mb-4 flex items-center">
+                            <i class="fas fa-info-circle mr-3"></i>Order Information
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-gray-600">Product Title</p>
+                                <p class="text-lg font-semibold">Novel: The Hidden Campus</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">Quantity</p>
+                                <p class="text-lg font-semibold">2 units</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">Order Date</p>
+                                <p class="text-lg font-semibold">2025-12-11</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">Total Amount</p>
+                                <p class="text-2xl font-bold text-secondary">RM 91.80</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customer Details -->
+                    <div class="gradient-card p-6 rounded-lg">
+                        <h2 class="text-xl font-bold text-primary mb-4 flex items-center">
+                            <i class="fas fa-user-alt mr-3"></i>Customer & Pickup Details
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-gray-600">Buyer Name</p>
+                                <p class="text-lg font-semibold">Putri</p>
+                            </div>
+                            <div class="bg-yellow-50 p-3 rounded-lg">
+                                <p class="font-medium text-gray-600">Contact No</p>
+                                <p class="text-lg font-bold">013-888 7766</p>
+                            </div>
+                            <div class="md:col-span-2">
+                                <p class="text-gray-600">Scheduled Pickup</p>
+                                <p class="text-lg font-semibold">2025-12-15 @ 17:30</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Receipt -->
+                    <div class="gradient-card p-6 rounded-lg">
+                        <h2 class="text-xl font-bold text-primary mb-4 flex items-center">
+                            <i class="fas fa-receipt mr-3"></i>Proof of Payment
+                        </h2>
+                        <div class="text-center">
+                            <div class="inline-block bg-green-100 text-green-800 px-4 py-2 rounded-full mb-4">
+                                <i class="fas fa-check-circle mr-2"></i>Payment Confirmed
+                            </div>
+                            <img src="images/paymentreceipt.jpg" alt="QR Payment Receipt" 
+                                 class="max-w-xs mx-auto rounded-lg shadow-md mb-4">
+                            <p class="text-sm text-gray-600">Transaction ID: TRN-92847-XYZ</p>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t">
+                        <button onclick="showState('delivered')" 
+                                class="flex-1 px-6 py-3 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg hover:opacity-90 transition-all hover-lift font-semibold">
+                            <i class="fas fa-check mr-2"></i>CONFIRM ITEM COLLECTED
+                        </button>
+                        <button class="flex-1 px-6 py-3 bg-gradient-to-r from-red-500 to-red-600 text-white rounded-lg hover:opacity-90 transition-all hover-lift font-semibold">
+                            <i class="fas fa-times mr-2"></i>Cancel Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delivered State -->
+        <div id="delivered-state" class="order-state" style="display:none;">
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <!-- Header -->
+                <div class="bg-gradient-to-r from-green-500 to-green-600 p-6">
+                    <h1 class="text-3xl font-bold text-white mb-2">
+                        <i class="fas fa-box-open mr-3"></i>Pickup Order #103
+                    </h1>
+                    <div class="status-badge status-DELIVERED text-lg">
+                        <i class="fas fa-check-circle mr-2"></i>ITEM SUCCESSFULLY COLLECTED
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="p-6 space-y-6">
+                    <!-- Order Information -->
+                    <div class="gradient-card p-6 rounded-lg">
+                        <h2 class="text-xl font-bold text-primary mb-4 flex items-center">
+                            <i class="fas fa-info-circle mr-3"></i>Order Information
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-gray-600">Product Title</p>
+                                <p class="text-lg font-semibold">Vintage Lamp</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">Quantity</p>
+                                <p class="text-lg font-semibold">1 unit</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">Order Date</p>
+                                <p class="text-lg font-semibold">2025-12-03</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">Total Amount</p>
+                                <p class="text-2xl font-bold text-secondary">RM 250.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customer Details -->
+                    <div class="gradient-card p-6 rounded-lg">
+                        <h2 class="text-xl font-bold text-primary mb-4 flex items-center">
+                            <i class="fas fa-user-alt mr-3"></i>Customer & Pickup Details
+                        </h2>
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-gray-600">Buyer Name</p>
+                                    <p class="text-lg font-semibold">Hafiz</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-600">Contact No</p>
+                                    <p class="text-lg font-semibold">019-123 4567</p>
+                                </div>
+                                <div class="md:col-span-2">
+                                    <p class="text-gray-600">Scheduled Pickup</p>
+                                    <p class="text-lg font-semibold">2025-12-05 @ 14:00</p>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <p class="font-semibold text-green-700">Collected By</p>
+                                        <p class="text-lg font-bold text-green-700">Hafiz (Customer)</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-green-700">Collection Time</p>
+                                        <p class="text-lg font-bold text-green-700">2025-12-05 14:15</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Receipt -->
+                    <div class="gradient-card p-6 rounded-lg">
+                        <h2 class="text-xl font-bold text-primary mb-4 flex items-center">
+                            <i class="fas fa-receipt mr-3"></i>Proof of Payment
+                        </h2>
+                        <div class="text-center">
+                            <div class="inline-block bg-green-100 text-green-800 px-4 py-2 rounded-full mb-4">
+                                <i class="fas fa-check-circle mr-2"></i>Payment Verified at Pickup
+                            </div>
+                            <img src="images/paymentreceipt.jpg" alt="QR Payment Receipt" 
+                                 class="max-w-xs mx-auto rounded-lg shadow-md mb-4">
+                            <p class="text-sm text-gray-600">Transaction ID: TRN-09876-CDE</p>
+                        </div>
+                    </div>
+
+                    <!-- Status Message -->
+                    <div class="text-center py-6 border-t">
+                        <p class="text-gray-600">
+                            <i class="fas fa-lock mr-2"></i>Status locked. View only.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white mt-12">
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <img src="https://images.seeklogo.com/logo-png/26/1/pusat-sukan-uitm-logo-png_seeklogo-264117.png" 
+                         alt="UiTM Logo" 
+                         class="h-8 w-auto" />
+                    <span class="text-xl font-bold">UiTM Marketplace</span>
+                </div>
+                <p class="text-gray-300 mb-4">© 2025 UiTM Marketplace. All rights reserved.</p>
+                <p class="text-sm text-gray-400">For UiTM students and staff only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showState(state) {
+            document.querySelectorAll('.order-state').forEach(el => {
+                el.style.display = 'none';
+            });
+            document.getElementById(state + '-state').style.display = 'block';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showState('pending');
+        });
+    </script>
+</body>
+</html>

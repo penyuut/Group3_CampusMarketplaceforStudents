@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Status | UiTM Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#003366',
+                        secondary: '#8A2BE2',
+                        accent: '#DDA0DD',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9em;
+            display: inline-block;
+            color: white;
+        }
+        .status-PENDING { background-color: #f39c12; }
+        .status-ACCEPTED { background-color: #003366; }
+        .status-PREPARING { background-color: #3498db; }
+        .status-READY_PICKUP { background-color: #8A2BE2; }
+        .status-SHIPPED, .status-DELIVERED { background-color: #27ae60; }
+        .status-CANCELLED { background-color: #e74c3c; }
+        .gradient-border {
+            border: 2px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(45deg, #003366, #8A2BE2) border-box;
+        }
+        .hover-lift {
+            transform: translateY(0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50 text-dark min-h-screen">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <nav class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <img src="https://images.seeklogo.com/logo-png/26/1/pusat-sukan-uitm-logo-png_seeklogo-264117.png" 
+                     alt="UiTM Logo" 
+                     class="h-10 w-auto" />
+                <span class="text-xl font-bold text-primary">UiTM Marketplace</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="index.html" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors hover-lift font-medium">
+                    <i class="fas fa-home mr-2"></i>Home
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <a href="checkNewPayments.html" class="inline-flex items-center gap-2 mb-6 px-4 py-2 bg-gray-200 text-dark rounded-lg hover:bg-gray-300 transition-colors hover-lift font-medium">
+            <i class="fas fa-arrow-left"></i> Back to Orders
+        </a>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-primary to-secondary p-6">
+                <h1 class="text-3xl font-bold text-white mb-2">
+                    <i class="fas fa-receipt mr-3"></i>Order #101 Details
+                </h1>
+                <div class="flex items-center gap-4">
+                    <span class="status-badge status-PENDING text-lg px-4 py-2">PENDING</span>
+                    <span class="text-gray-200">Order Date: 2025-12-01 14:35:00</span>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="p-6">
+                <!-- Quick Info Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="gradient-border p-5 rounded-lg">
+                        <h3 class="font-semibold text-primary mb-2">Buyer Information</h3>
+                        <p class="text-lg">Aliyah (S101)</p>
+                        <p class="text-sm text-gray-600">Student ID: 2025197779</p>
+                    </div>
+                    <div class="gradient-border p-5 rounded-lg">
+                        <h3 class="font-semibold text-primary mb-2">Order Summary</h3>
+                        <div class="flex justify-between items-center">
+                            <span>Total Amount</span>
+                            <span class="text-2xl font-bold text-secondary">RM 15.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Information -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-primary mb-4 flex items-center">
+                        <i class="fas fa-truck mr-3"></i>Delivery Information
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <p class="font-medium text-gray-600">Method</p>
+                            <p class="text-lg">Cash on Delivery</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg md:col-span-1">
+                            <p class="font-medium text-gray-600">Delivery Address</p>
+                            <p class="text-lg">Kolej Mawar, UiTM Shah Alam</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item Details -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-primary mb-4 flex items-center">
+                        <i class="fas fa-box mr-3"></i>Item Details
+                    </h2>
+                    <div class="bg-gray-50 rounded-lg p-6 hover-lift">
+                        <div class="flex items-center gap-6">
+                            <img src="images/sample-product.jpg" alt="Handmade Scarf" class="w-32 h-32 object-cover rounded-lg">
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold text-dark mb-2">Handmade Scarf</h3>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <p class="text-gray-600">Quantity</p>
+                                        <p class="font-semibold">1 unit</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600">Unit Price</p>
+                                        <p class="font-semibold text-secondary">RM 15.00</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600">Condition</p>
+                                        <p class="font-semibold">New</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600">Category</p>
+                                        <p class="font-semibold">Clothing</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Receipt -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-primary mb-4 flex items-center">
+                        <i class="fas fa-hand-holding-dollar mr-3"></i>Payment Receipt
+                    </h2>
+                    <div class="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-6 text-center">
+                        <p class="font-semibold text-primary mb-4">Payment Proof Submitted</p>
+                        <img src="images/paymentreceipt.jpg" alt="Payment Receipt" class="max-w-md mx-auto rounded-lg shadow-md mb-4">
+                        <a href="images/paymentreceipt.jpg" download="receipt_Aliyah_101.jpg" 
+                           class="inline-flex items-center gap-2 px-6 py-3 bg-secondary text-white rounded-lg hover:bg-secondary/90 transition-colors hover-lift font-medium">
+                            <i class="fas fa-download"></i> Download Receipt
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Order Timeline -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-primary mb-4 flex items-center">
+                        <i class="fas fa-timeline mr-3"></i>Order Timeline
+                    </h2>
+                    <div class="bg-white border rounded-lg overflow-hidden">
+                        <table class="w-full">
+                            <thead class="bg-primary text-white">
+                                <tr>
+                                    <th class="p-4 text-left">Status</th>
+                                    <th class="p-4 text-left">Description</th>
+                                    <th class="p-4 text-left">Date Changed</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyBody" class="divide-y">
+                                <!-- JavaScript will populate -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Update Status -->
+                <div>
+                    <h2 class="text-2xl font-bold text-primary mb-4 flex items-center">
+                        <i class="fas fa-edit mr-3"></i>Update Order Status
+                    </h2>
+                    <div class="gradient-border p-6 rounded-lg">
+                        <form class="space-y-4" onsubmit="alert('Status updated (simulated)!'); return false;">
+                            <input type="hidden" name="orderID" value="101">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Next Status</label>
+                                    <select name="next" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                                        <option value="PENDING" selected>PENDING (Awaiting Payment)</option>
+                                        <option value="ACCEPTED">ACCEPTED</option>
+                                        <option value="PREPARING">PREPARING</option>
+                                        <option value="READY_PICKUP">READY FOR PICKUP</option>
+                                        <option value="DELIVERED">DELIVERED</option>
+                                        <option value="CANCELLED">CANCELLED</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Update Description</label>
+                                    <input type="text" name="description" 
+                                           placeholder="Optional description (e.g., 'Tracking #ABC')"
+                                           class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                                </div>
+                            </div>
+                            <button type="submit" 
+                                    class="w-full md:w-auto px-8 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors hover-lift font-semibold">
+                                <i class="fas fa-save mr-2"></i>Update Status
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white mt-12">
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <img src="https://images.seeklogo.com/logo-png/26/1/pusat-sukan-uitm-logo-png_seeklogo-264117.png" 
+                         alt="UiTM Logo" 
+                         class="h-8 w-auto" />
+                    <span class="text-xl font-bold">UiTM Marketplace</span>
+                </div>
+                <p class="text-gray-300 mb-4">© 2025 UiTM Marketplace. All rights reserved.</p>
+                <p class="text-sm text-gray-400">For UiTM students and staff only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const history = [
+            { status: "PENDING", description: "Order placed", date: "2025-12-01 14:35:00" },
+            { status: "ACCEPTED", description: "Payment verified", date: "2025-12-01 15:00:00" }
+        ];
+
+        const tbody = document.getElementById("historyBody");
+        history.forEach(h => {
+            const tr = document.createElement("tr");
+            tr.className = "hover:bg-gray-50";
+            tr.innerHTML = `
+                <td class="p-4"><span class="status-badge status-${h.status}">${h.status}</span></td>
+                <td class="p-4">${h.description}</td>
+                <td class="p-4 text-gray-600">${h.date}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | UiTM Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#003366',
+                        secondary: '#8A2BE2',
+                        accent: '#DDA0DD',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .hover-lift {
+            transform: translateY(0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #003366 0%, #8A2BE2 100%);
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50 min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-md w-full">
+        <!-- Logo and Brand -->
+        <div class="text-center mb-8">
+            <div class="flex items-center justify-center space-x-3 mb-4">
+                <img src="https://images.seeklogo.com/logo-png/26/1/pusat-sukan-uitm-logo-png_seeklogo-264117.png" 
+                     alt="UiTM Logo" 
+                     class="h-12 w-auto" />
+                <span class="text-2xl font-bold text-primary">UiTM Marketplace</span>
+            </div>
+            <h1 class="text-3xl font-bold text-dark mb-2">Create Student Account</h1>
+            <p class="text-gray-600">Join the trusted UiTM student marketplace</p>
+        </div>
+
+        <!-- Form Container -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+            <!-- Form Header -->
+            <div class="gradient-bg p-6 text-white text-center">
+                <h2 class="text-xl font-bold">Student Registration</h2>
+                <p class="text-gray-200 text-sm mt-1">Exclusive for UiTM students and staff</p>
+            </div>
+
+            <!-- Form -->
+            <form onsubmit="return signupUser()" class="p-8 space-y-6">
+                <div id="message" class="hidden p-3 rounded-lg bg-red-100 text-red-700 text-sm"></div>
+
+                <!-- Student ID -->
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">
+                        <i class="fas fa-id-card mr-2 text-primary"></i>Student ID
+                    </label>
+                    <input type="text" id="studentID" required 
+                           placeholder="e.g., 2025197779"
+                           class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                </div>
+
+                <!-- Full Name -->
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">
+                        <i class="fas fa-user mr-2 text-primary"></i>Full Name
+                    </label>
+                    <input type="text" id="name" required 
+                           placeholder="Enter your full name"
+                           class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                </div>
+
+                <!-- Email and Phone -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">
+                            <i class="fas fa-envelope mr-2 text-primary"></i>Email
+                        </label>
+                        <input type="email" id="email" required 
+                               placeholder="student@uitm.edu.my"
+                               class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">
+                            <i class="fas fa-phone mr-2 text-primary"></i>Phone Number
+                        </label>
+                        <input type="text" id="phone" required 
+                               placeholder="012-3456789"
+                               class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">
+                        <i class="fas fa-lock mr-2 text-primary"></i>Password
+                    </label>
+                    <input type="password" id="password" required 
+                           placeholder="Create a secure password"
+                           class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                </div>
+
+                <!-- Programme Code -->
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">
+                        <i class="fas fa-graduation-cap mr-2 text-primary"></i>Programme Code
+                    </label>
+                    <input type="text" id="programCode" required 
+                           placeholder="e.g., CS266, AC220, etc."
+                           class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                </div>
+
+                <!-- Terms Agreement -->
+                <div class="flex items-start space-x-3">
+                    <input type="checkbox" id="terms" required 
+                           class="mt-1 text-primary focus:ring-primary">
+                    <label for="terms" class="text-sm text-gray-600">
+                        I agree to the <a href="#" class="text-primary hover:underline">Terms of Service</a> and 
+                        <a href="#" class="text-primary hover:underline">Privacy Policy</a>. I confirm that I am a UiTM student or staff member.
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" 
+                        class="w-full py-3 gradient-bg text-white rounded-lg hover:opacity-90 transition-all hover-lift font-semibold text-lg">
+                    <i class="fas fa-user-plus mr-2"></i>Create Account
+                </button>
+
+                <!-- Divider -->
+                <div class="relative my-6">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-300"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-4 bg-white text-gray-500">Already have an account?</span>
+                    </div>
+                </div>
+
+                <!-- Login Link -->
+                <div class="text-center">
+                    <a href="login.html" 
+                       class="inline-flex items-center gap-2 px-6 py-3 border-2 border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition-all hover-lift font-semibold">
+                        <i class="fas fa-sign-in-alt"></i>Sign In to Existing Account
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Campus Note -->
+        <div class="mt-8 text-center">
+            <div class="inline-flex items-center gap-3 bg-blue-50 text-blue-800 px-6 py-3 rounded-lg">
+                <i class="fas fa-shield-alt text-blue-600"></i>
+                <p class="text-sm">Secure campus-only platform • UiTM email verification required</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function signupUser() {
+            const id = document.getElementById("studentID").value;
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const phone = document.getElementById("phone").value;
+            const pass = document.getElementById("password").value;
+            const program = document.getElementById("programCode").value;
+            const msg = document.getElementById("message");
+
+            if (id.length < 5) {
+                msg.textContent = "Student ID must be at least 5 characters.";
+                msg.classList.remove('hidden');
+                return false;
+            }
+
+            if (!email.endsWith('@student.uitm.edu.my') && !email.endsWith('@uitm.edu.my')) {
+                msg.textContent = "Please use your UiTM email address.";
+                msg.classList.remove('hidden');
+                return false;
+            }
+
+            const userData = {
+                studentID: id,
+                name: name,
+                email: email,
+                phone: phone,
+                password: pass,
+                programCode: program
+            };
+
+            localStorage.setItem("studentUser", JSON.stringify(userData));
+            window.location.href = "login.html?signup=success";
+            return false;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Product - UiTM Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#003366',
+                        secondary: '#8A2BE2',
+                        accent: '#DDA0DD',
+                        dark: '#1E293B',
+                        light: '#F8FAFC',
+                        success: '#27ae60'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .hover-lift {
+                transform: translateY(0);
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="sellerDashboard.html" class="flex items-center space-x-2 text-primary hover:text-secondary transition-colors">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back to Dashboard</span>
+            </a>
+            <div class="flex items-center space-x-2">
+                <img src="https://images.seeklogo.com/logo-png/26/1/pusat-sukan-uitm-logo-png_seeklogo-264117.png" alt="UiTM Logo" class="h-8 w-auto" />
+                <span class="font-bold text-primary">Add New Product</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8 max-w-2xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-secondary/10 rounded-full mb-4">
+                <i class="fas fa-plus-circle text-secondary text-2xl"></i>
+            </div>
+            <h1 class="text-3xl font-bold text-primary mb-2">List New Product</h1>
+            <p class="text-gray-600">Fill in the details to add your item to UiTM Marketplace</p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 hover-lift transition-all duration-500 mb-8">
+            <form id="addProductForm" class="space-y-6">
+                <!-- Product Title -->
+                <div class="form-group">
+                    <label for="title" class="block text-sm font-medium text-gray-700 mb-2 flex items-center">
+                        <i class="fas fa-heading text-primary mr-2"></i>
+                        Product Title
+                    </label>
+                    <input 
+                        type="text" 
+                        id="title" 
+                        name="title" 
+                        required 
+                        placeholder="e.g., Introduction to Java Programming Textbook"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent transition-all duration-300 hover:border-secondary"
+                    >
+                    <p class="text-xs text-gray-500 mt-1">Be specific and descriptive</p>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="description" class="block text-sm font-medium text-gray-700 mb-2 flex items-center">
+                        <i class="fas fa-align-left text-primary mr-2"></i>
+                        Description
+                    </label>
+                    <textarea 
+                        id="description" 
+                        name="description" 
+                        rows="4" 
+                        placeholder="Describe the item condition, features, and any important details..."
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent transition-all duration-300 hover:border-secondary"
+                    ></textarea>
+                </div>
+
+                <!-- Price & Category Row -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Price -->
+                    <div class="form-group">
+                        <label for="price" class="block text-sm font-medium text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-tag text-primary mr-2"></i>
+                            Price (RM)
+                        </label>
+                        <div class="relative">
+                            <div class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500">RM</div>
+                            <input 
+                                type="number" 
+                                id="price" 
+                                name="price" 
+                                required 
+                                step="0.01" 
+                                min="0" 
+                                placeholder="0.00"
+                                class="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent transition-all duration-300 hover:border-secondary"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Category Dropdown -->
+                    <div class="form-group">
+                        <label for="category" class="block text-sm font-medium text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-folder text-primary mr-2"></i>
+                            Category
+                        </label>
+                        <select 
+                            id="category" 
+                            name="category" 
+                            required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent transition-all duration-300 hover:border-secondary appearance-none bg-white"
+                        >
+                            <option value="">Select a category</option>
+                            <option value="Textbooks">Textbooks & Notes</option>
+                            <option value="Electronics">Electronics & Tech</option>
+                            <option value="Clothing">Clothing & Uniforms</option>
+                            <option value="Dorm">Dorm Essentials</option>
+                            <option value="Sports">Sports Equipment</option>
+                            <option value="Stationery">Stationery</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Condition & Quantity Row -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Condition -->
+                    <div class="form-group">
+                        <label for="condition" class="block text-sm font-medium text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-star text-primary mr-2"></i>
+                            Condition
+                        </label>
+                        <select 
+                            id="condition" 
+                            name="condition" 
+                            required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent transition-all duration-300 hover:border-secondary appearance-none bg-white"
+                        >
+                            <option value="NEW">Brand New</option>
+                            <option value="LIKE_NEW">Like New</option>
+                            <option value="PRELOVED">Preloved (Good)</option>
+                            <option value="USED">Used (Fair)</option>
+                        </select>
+                    </div>
+
+                    <!-- Quantity -->
+                    <div class="form-group">
+                        <label for="quantity" class="block text-sm font-medium text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-box text-primary mr-2"></i>
+                            Quantity Available
+                        </label>
+                        <input 
+                            type="number" 
+                            id="quantity" 
+                            name="quantity" 
+                            required 
+                            min="1" 
+                            value="1"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent transition-all duration-300 hover:border-secondary"
+                        >
+                    </div>
+                </div>
+
+                <!-- Pickup Location -->
+                <div class="form-group">
+                    <label for="location" class="block text-sm font-medium text-gray-700 mb-2 flex items-center">
+                        <i class="fas fa-map-marker-alt text-primary mr-2"></i>
+                        Pickup Location
+                    </label>
+                    <input 
+                        type="text" 
+                        id="location" 
+                        name="location" 
+                        required 
+                        placeholder="e.g., Kolej Melati, UiTM Shah Alam"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent transition-all duration-300 hover:border-secondary"
+                    >
+                    <p class="text-xs text-gray-500 mt-1">Where buyers can meet you on campus</p>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-gray-700 mb-2 flex items-center">
+                        <i class="fas fa-camera text-primary mr-2"></i>
+                        Product Images
+                    </label>
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-secondary transition-all duration-300 cursor-pointer group"
+                         onclick="document.getElementById('image').click()">
+                        <input type="file" id="image" name="image" accept="image/*" class="hidden" multiple>
+                        <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 group-hover:text-secondary mb-3"></i>
+                        <p class="text-gray-600 font-medium mb-1">Click to upload images</p>
+                        <p class="text-sm text-gray-500">JPEG, PNG up to 5MB each</p>
+                        <div id="previewContainer" class="mt-4 grid grid-cols-3 gap-2 hidden">
+                            <!-- Image previews will appear here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-6 border-t">
+                    <button 
+                        type="submit"
+                        class="w-full bg-secondary text-white py-4 rounded-lg font-semibold hover:bg-secondary/90 transition-all duration-300 hover-lift group relative overflow-hidden"
+                    >
+                        <span class="relative z-10 flex items-center justify-center">
+                            <i class="fas fa-plus-circle mr-2 group-hover:rotate-180 transition-transform duration-500"></i>
+                            List Product Now
+                        </span>
+                        <div class="absolute inset-0 bg-primary/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="bg-blue-50 rounded-xl p-6 border border-blue-100">
+            <h3 class="font-semibold text-primary mb-3 flex items-center">
+                <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>
+                Listing Tips for Better Sales
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-2">
+                    <div class="flex items-start">
+                        <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                        <span class="text-sm text-gray-600">Use clear, well-lit photos from multiple angles</span>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                        <span class="text-sm text-gray-600">Be honest about item condition and any flaws</span>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex items-start">
+                        <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                        <span class="text-sm text-gray-600">Price competitively - check similar listings</span>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                        <span class="text-sm text-gray-600">Include specific campus location for meetups</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-8 bg-primary text-white py-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <img src="https://images.seeklogo.com/logo-png/26/1/pusat-sukan-uitm-logo-png_seeklogo-264117.png" alt="UiTM Logo" class="h-10 w-auto" />
+                        <span class="text-xl font-bold">UiTM Marketplace</span>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        A dedicated platform for UiTM students and staff to buy and sell pre-loved items.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="sellerDashboard.html" class="text-gray-300 hover:text-white transition-colors">Seller Dashboard</a></li>
+                        <li><a href="productDetail.html" class="text-gray-300 hover:text-white transition-colors">Browse Products</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-secondary"></i>
+                            <span class="text-gray-300">
+                                Universiti Teknologi MARA (UiTM)<br>
+                                40450 Shah Alam<br>
+                                Selangor Darul Ehsan<br>
+                                Malaysia
+                            </span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-secondary"></i>
+                            <span class="text-gray-300">(+60) 18 986 5575</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-secondary"></i>
+                            <span class="text-gray-300">marketplace@uitm.edu.my</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/20 pt-8 text-center text-gray-400 text-sm">
+                <p>© 2025 UiTM Marketplace. For UiTM students and staff only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission
+        document.getElementById('addProductForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const productTitle = document.getElementById('title').value;
+            
+            // Validate required fields
+            if (!productTitle || !formData.get('price') || !formData.get('category')) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalContent = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = `
+                <i class="fas fa-spinner fa-spin mr-2"></i>
+                Adding Product...
+            `;
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Success animation
+                submitBtn.innerHTML = `
+                    <i class="fas fa-check mr-2"></i>
+                    Product Listed Successfully!
+                `;
+                submitBtn.classList.remove('bg-secondary');
+                submitBtn.classList.add('bg-success');
+                
+                // Show success message
+                const successMsg = document.createElement('div');
+                successMsg.className = 'fixed top-4 right-4 bg-success text-white px-6 py-4 rounded-lg shadow-xl z-50 animate-bounce';
+                successMsg.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-2xl mr-3"></i>
+                        <div>
+                            <h4 class="font-bold">"${productTitle}" listed!</h4>
+                            <p class="text-sm opacity-90">Your product is now live on UiTM Marketplace</p>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(successMsg);
+                
+                // Remove message after 3 seconds
+                setTimeout(() => {
+                    successMsg.remove();
+                    
+                    // Reset form and button
+                    submitBtn.innerHTML = originalContent;
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('bg-success');
+                    submitBtn.classList.add('bg-secondary');
+                    
+                    // Reset form
+                    this.reset();
+                    document.getElementById('previewContainer').innerHTML = '';
+                    document.getElementById('previewContainer').classList.add('hidden');
+                    
+                    // Redirect after a moment
+                    setTimeout(() => {
+                        window.location.href = "sellerDashboard.html";
+                    }, 1000);
+                }, 3000);
+            }, 1500);
+        });
+
+        // Image preview functionality
+        document.getElementById('image').addEventListener('change', function(e) {
+            const previewContainer = document.getElementById('previewContainer');
+            previewContainer.innerHTML = '';
+            previewContainer.classList.remove('hidden');
+            
+            Array.from(e.target.files).forEach((file, index) => {
+                if (index < 3) { // Limit to 3 previews
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const preview = document.createElement('div');
+                        preview.className = 'relative group';
+                        preview.innerHTML = `
+                            <img src="${e.target.result}" class="w-full h-24 object-cover rounded-lg" alt="Preview">
+                            <button type="button" class="absolute top-1 right-1 bg-red-500 text-white w-6 h-6 rounded-full text-xs opacity-0 group-hover:opacity-100 transition-opacity" onclick="removePreview(this)">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        `;
+                        previewContainer.appendChild(preview);
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+
+        function removePreview(button) {
+            button.parentElement.remove();
+            const previews = document.querySelectorAll('#previewContainer img');
+            if (previews.length === 0) {
+                document.getElementById('previewContainer').classList.add('hidden');
+            }
+        }
+
+        // Add hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const formInputs = document.querySelectorAll('input, select, textarea');
+            formInputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('ring-2', 'ring-secondary/30');
+                });
+                input.addEventListener('blur', function() {
+                    this.parentElement.classList.remove('ring-2', 'ring-secondary/30');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account Details - UiTM Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#003366',
+                        secondary: '#8A2BE2',
+                        accent: '#DDA0DD',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .hover-lift {
+                transform: translateY(0);
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            }
+            .gradient-border {
+                border: 2px solid transparent;
+                background: linear-gradient(white, white) padding-box,
+                            linear-gradient(45deg, #003366, #8A2BE2) border-box;
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <a href="buyerDashboard.html" class="flex items-center space-x-2 text-primary hover:text-secondary transition-colors hover-lift px-4 py-2 rounded-lg bg-primary/5">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Dashboard</span>
+                </a>
+                <div class="flex items-center space-x-2">
+                    <img src="https://images.seeklogo.com/logo-png/26/1/pusat-sukan-uitm-logo-png_seeklogo-264117.png" alt="UiTM Logo" class="h-8 w-auto" />
+                    <span class="font-bold text-primary">My Account</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Profile Header -->
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
+            <div>
+                <h1 class="text-3xl font-bold text-primary mb-2 flex items-center">
+                    <i class="fas fa-user-circle mr-3 text-primary"></i>
+                    Account Details
+                </h1>
+                <p class="text-gray-600">Manage your personal information and account settings</p>
+            </div>
+            <div id="action-buttons" class="flex gap-3">
+                <!-- Action buttons will be rendered here -->
+            </div>
+        </div>
+
+        <!-- View Mode -->
+        <div id="view-mode">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Left Column - Profile Info -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Personal Info Card -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 hover-lift gradient-border">
+                        <h2 class="text-xl font-bold text-primary mb-6 pb-3 border-b flex items-center">
+                            <i class="fas fa-id-card mr-3"></i>
+                            Personal & Student Information
+                        </h2>
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                    <label class="block text-sm font-medium text-gray-500 mb-1">Student ID</label>
+                                    <p class="text-lg font-semibold text-primary">2025197779</p>
+                                </div>
+                                <div class="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                    <label class="block text-sm font-medium text-gray-500 mb-1">Programme Code</label>
+                                    <p class="text-lg font-semibold text-primary">CS266</p>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                <label class="block text-sm font-medium text-gray-500 mb-1">Full Name</label>
+                                <p class="text-lg font-semibold text-dark">PUTRI ALIAH NATASYA BINTI HUSNULHILMI</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                    <label class="block text-sm font-medium text-gray-500 mb-1">Email Address</label>
+                                    <p class="text-lg font-semibold text-dark">2025197779@student.uitm.edu.my</p>
+                                </div>
+                                <div class="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                    <label class="block text-sm font-medium text-gray-500 mb-1">Phone Number</label>
+                                    <p class="text-lg font-semibold text-dark">011 - 2948 4693</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-white rounded-xl p-4 shadow-sm hover-lift text-center group">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-shopping-bag text-blue-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-primary mb-1">12</h3>
+                            <p class="text-sm text-gray-600">Total Orders</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-4 shadow-sm hover-lift text-center group">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-star text-green-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-primary mb-1">4.8</h3>
+                            <p class="text-sm text-gray-600">Buyer Rating</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-4 shadow-sm hover-lift text-center group">
+                            <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-calendar-alt text-purple-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-primary mb-1">6</h3>
+                            <p class="text-sm text-gray-600">Months Active</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Profile Picture & Quick Links -->
+                <div class="space-y-6">
+                    <!-- Profile Picture Card -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 hover-lift text-center">
+                        <div class="relative inline-block mb-4">
+                            <img src="https://www.synthoframe.com/staticResource/echoAiSystemImages/734347a3e13033dcf1b2ad9915040962.png" 
+                                 alt="Profile" 
+                                 class="w-32 h-32 rounded-full border-4 border-white shadow-lg mx-auto">
+                            <div class="absolute bottom-4 right-4 w-6 h-6 bg-green-500 rounded-full border-2 border-white"></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-primary mb-2">Verified Student</h3>
+                        <p class="text-sm text-gray-600 mb-4">Computer Science Program</p>
+                        <button class="w-full py-2 bg-primary/10 text-primary rounded-lg font-medium hover:bg-primary hover:text-white transition-colors">
+                            <i class="fas fa-camera mr-2"></i>
+                            Change Photo
+                        </button>
+                    </div>
+
+                    <!-- Quick Links Card -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 hover-lift">
+                        <h3 class="text-lg font-bold text-primary mb-4 flex items-center">
+                            <i class="fas fa-link mr-2"></i>
+                            Quick Links
+                        </h3>
+                        <div class="space-y-3">
+                            <a href="buyerOrders.html" class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors group">
+                                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-box text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">My Orders</h4>
+                                    <p class="text-xs text-gray-500">Track purchases</p>
+                                </div>
+                            </a>
+                            <a href="viewCart.html" class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors group">
+                                <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-shopping-cart text-orange-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Shopping Cart</h4>
+                                    <p class="text-xs text-gray-500">3 items</p>
+                                </div>
+                            </a>
+                            <a href="#" class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors group">
+                                <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-heart text-red-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Wishlist</h4>
+                                    <p class="text-xs text-gray-500">5 saved items</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Settings Card -->
+            <div class="mt-6 bg-white rounded-2xl shadow-lg p-6 hover-lift">
+                <h2 class="text-xl font-bold text-primary mb-6 pb-3 border-b flex items-center">
+                    <i class="fas fa-cog mr-3"></i>
+                    Account Settings
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 border rounded-lg hover:border-secondary transition-colors group cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold">Notification Preferences</h4>
+                            <i class="fas fa-bell text-gray-400 group-hover:text-secondary"></i>
+                        </div>
+                        <p class="text-sm text-gray-600">Manage email and push notifications</p>
+                    </div>
+                    <div class="p-4 border rounded-lg hover:border-secondary transition-colors group cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold">Privacy Settings</h4>
+                            <i class="fas fa-shield-alt text-gray-400 group-hover:text-secondary"></i>
+                        </div>
+                        <p class="text-sm text-gray-600">Control your data and visibility</p>
+                    </div>
+                    <div class="p-4 border rounded-lg hover:border-secondary transition-colors group cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold">Payment Methods</h4>
+                            <i class="fas fa-credit-card text-gray-400 group-hover:text-secondary"></i>
+                        </div>
+                        <p class="text-sm text-gray-600">Add or update payment options</p>
+                    </div>
+                    <div class="p-4 border rounded-lg hover:border-secondary transition-colors group cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold">Security</h4>
+                            <i class="fas fa-lock text-gray-400 group-hover:text-secondary"></i>
+                        </div>
+                        <p class="text-sm text-gray-600">Change password and security</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Mode (Hidden by default) -->
+        <div id="edit-mode" style="display:none;">
+            <form id="buyer-details-form" class="space-y-6">
+                <!-- Personal Info Card -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 hover-lift gradient-border">
+                    <h2 class="text-xl font-bold text-primary mb-6 pb-3 border-b flex items-center">
+                        <i class="fas fa-edit mr-3"></i>
+                        Edit Personal Information
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Student ID</label>
+                                <input type="text" 
+                                       id="edit-student-id" 
+                                       value="2025197779" 
+                                       disabled
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 cursor-not-allowed">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Programme Code</label>
+                                <input type="text" 
+                                       id="edit-programme-code" 
+                                       value="CS266"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent transition-all">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                            <input type="text" 
+                                   id="edit-full-name" 
+                                   value="PUTRI ALIAH NATASYA BINTI HUSNULHILMI"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent transition-all">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                <input type="email" 
+                                       id="edit-email" 
+                                       value="2025197779@student.uitm.edu.my"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                <input type="tel" 
+                                       id="edit-phone" 
+                                       value="011 - 2948 4693"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent transition-all">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-8 bg-primary text-white py-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <img src="https://images.seeklogo.com/logo-png/26/1/pusat-sukan-uitm-logo-png_seeklogo-264117.png" alt="UiTM Logo" class="h-10 w-auto" />
+                        <span class="text-xl font-bold">UiTM Marketplace</span>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        A dedicated platform for UiTM students and staff to buy and sell pre-loved items.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="productDetail.html" class="text-gray-300 hover:text-white transition-colors">Products</a></li>
+                        <li><a href="sellerDashboard.html" class="text-gray-300 hover:text-white transition-colors">Sell Item</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-secondary"></i>
+                            <span class="text-gray-300">
+                                Universiti Teknologi MARA (UiTM)<br>
+                                40450 Shah Alam<br>
+                                Selangor Darul Ehsan<br>
+                                Malaysia
+                            </span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-secondary"></i>
+                            <span class="text-gray-300">(+60) 18 986 5575</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-secondary"></i>
+                            <span class="text-gray-300">marketplace@uitm.edu.my</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/20 pt-8 text-center text-gray-400 text-sm">
+                <p>© 2025 UiTM Marketplace. For UiTM students and staff only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const viewMode = document.getElementById('view-mode');
+        const editMode = document.getElementById('edit-mode');
+        const actionButtons = document.getElementById('action-buttons');
+
+        // Render action buttons
+        function renderActionButtons(isEditMode) {
+            if (isEditMode) {
+                actionButtons.innerHTML = `
+                    <button onclick="toggleEditMode(false)" 
+                            class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition-colors hover-lift flex items-center gap-2 group">
+                        <i class="fas fa-times group-hover:rotate-90 transition-transform"></i>
+                        Cancel
+                    </button>
+                    <button onclick="submitUpdate()" 
+                            class="px-6 py-3 bg-secondary text-white rounded-lg font-medium hover:bg-secondary/90 transition-colors hover-lift flex items-center gap-2 group">
+                        <i class="fas fa-save group-hover:scale-110 transition-transform"></i>
+                        Save Changes
+                    </button>
+                `;
+            } else {
+                actionButtons.innerHTML = `
+                    <button onclick="toggleEditMode(true)" 
+                            class="px-6 py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors hover-lift flex items-center gap-2 group">
+                        <i class="fas fa-edit group-hover:rotate-12 transition-transform"></i>
+                        Edit Details
+                    </button>
+                `;
+            }
+        }
+
+        // Toggle edit mode
+        function toggleEditMode(isEditing) {
+            if (isEditing) {
+                viewMode.style.display = 'none';
+                editMode.style.display = 'block';
+                renderActionButtons(true);
+                
+                // Add animation
+                editMode.style.opacity = '0';
+                editMode.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    editMode.style.transition = 'all 0.5s ease';
+                    editMode.style.opacity = '1';
+                    editMode.style.transform = 'translateY(0)';
+                }, 10);
+            } else {
+                editMode.style.opacity = '0';
+                editMode.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    viewMode.style.display = 'block';
+                    editMode.style.display = 'none';
+                    renderActionButtons(false);
+                    
+                    // Add animation to view mode
+                    viewMode.style.opacity = '0';
+                    viewMode.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        viewMode.style.transition = 'all 0.5s ease';
+                        viewMode.style.opacity = '1';
+                        viewMode.style.transform = 'translateY(0)';
+                    }, 10);
+                }, 300);
+            }
+        }
+
+        // Submit update
+        function submitUpdate() {
+            // Get updated values
+            const fullName = document.getElementById('edit-full-name').value;
+            const email = document.getElementById('edit-email').value;
+            const phone = document.getElementById('edit-phone').value;
+            const programme = document.getElementById('edit-programme-code').value;
+
+            // Show loading state
+            const saveBtn = document.querySelector('button[onclick="submitUpdate()"]');
+            const originalText = saveBtn.innerHTML;
+            saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            saveBtn.disabled = true;
+
+            // Simulate API call
+            setTimeout(() => {
+                // Show success notification
+                const successNotification = document.createElement('div');
+                successNotification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-4 rounded-lg shadow-xl z-50 animate-bounce';
+                successNotification.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-2xl mr-3"></i>
+                        <div>
+                            <h4 class="font-bold">Profile Updated!</h4>
+                            <p class="text-sm opacity-90">Your changes have been saved</p>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(successNotification);
+
+                // Remove notification
+                setTimeout(() => successNotification.remove(), 3000);
+
+                // Reset button
+                saveBtn.innerHTML = originalText;
+                saveBtn.disabled = false;
+
+                // Update view mode display (in a real app, this would come from server)
+                const nameElement = document.querySelector('.text-lg.font-semibold.text-dark');
+                if (nameElement) nameElement.textContent = fullName;
+                
+                // Switch back to view mode
+                toggleEditMode(false);
+            }, 1500);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderActionButtons(false);
+            
+            // Add hover effects
+            const interactiveElements = document.querySelectorAll('a, button, .hover-lift, .cursor-pointer');
+            interactiveElements.forEach(element => {
+                element.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                element.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

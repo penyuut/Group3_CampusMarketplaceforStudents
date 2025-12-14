@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Details | UiTM Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#003366',
+                        secondary: '#8A2BE2',
+                        accent: '#DDA0DD',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .hover-lift {
+            transform: translateY(0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+        }
+        .gradient-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            border-image: linear-gradient(45deg, #003366, #8A2BE2) 1;
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50 text-dark min-h-screen">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <nav class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <img src="https://images.seeklogo.com/logo-png/26/1/pusat-sukan-uitm-logo-png_seeklogo-264117.png" 
+                     alt="UiTM Logo" 
+                     class="h-10 w-auto" />
+                <span class="text-xl font-bold text-primary">UiTM Marketplace</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="index.html" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors hover-lift font-medium">
+                    <i class="fas fa-home mr-2"></i>Home
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Back and Actions -->
+        <div class="flex justify-between items-center mb-8">
+            <a href="sellerDashboard.html" 
+               class="inline-flex items-center gap-2 px-4 py-2 bg-gray-200 text-dark rounded-lg hover:bg-gray-300 transition-colors hover-lift font-medium">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+            <div id="action-buttons" class="flex gap-3"></div>
+        </div>
+
+        <!-- Page Header -->
+        <div class="bg-gradient-to-r from-primary to-secondary rounded-xl p-6 mb-8 text-white">
+            <h1 class="text-3xl font-bold mb-2 flex items-center gap-3">
+                <i class="fas fa-user-circle"></i> Seller Account Details
+            </h1>
+            <p class="text-gray-200">Manage your profile and pickup information</p>
+        </div>
+
+        <!-- View Mode -->
+        <div id="view-mode">
+            <!-- Account Information -->
+            <div class="gradient-card rounded-xl p-8 mb-6 hover-lift">
+                <h2 class="text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+                    <i class="fas fa-id-badge"></i> Account & Student Information
+                </h2>
+                <div class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-gray-50 p-5 rounded-lg">
+                            <p class="text-gray-600 text-sm mb-2">Student ID</p>
+                            <p class="text-lg font-semibold">2025197779</p>
+                        </div>
+                        <div class="bg-gray-50 p-5 rounded-lg">
+                            <p class="text-gray-600 text-sm mb-2">Programme Code</p>
+                            <p class="text-lg font-semibold">CS110</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-5 rounded-lg">
+                        <p class="text-gray-600 text-sm mb-2">Full Name</p>
+                        <p class="text-lg font-semibold">PUTRI ALIAH NATASYA BINTI HUSNULHILMI</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-gray-50 p-5 rounded-lg">
+                            <p class="text-gray-600 text-sm mb-2">Email</p>
+                            <p class="text-lg font-semibold">2025197779@student.uitm.edu.my</p>
+                        </div>
+                        <div class="bg-gray-50 p-5 rounded-lg">
+                            <p class="text-gray-600 text-sm mb-2">Phone Number</p>
+                            <p class="text-lg font-semibold">011-2948 4693</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pickup Address -->
+            <div class="gradient-card rounded-xl p-8 hover-lift">
+                <h2 class="text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+                    <i class="fas fa-map-marker-alt"></i> Pickup Address
+                </h2>
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <p class="text-gray-600 text-sm mb-3">Address for Pickup</p>
+                    <div class="space-y-2 text-lg">
+                        <p class="font-semibold">Blok 3</p>
+                        <p class="font-semibold">Kolej Melati</p>
+                        <p class="font-semibold">UiTM Shah Alam</p>
+                        <p class="font-semibold">40450 Shah Alam, Selangor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Mode -->
+        <div id="edit-mode" style="display:none;">
+            <form id="seller-details-form" class="space-y-6">
+                <!-- Account Information -->
+                <div class="gradient-card rounded-xl p-8 hover-lift">
+                    <h2 class="text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+                        <i class="fas fa-id-badge"></i> Account & Student Information
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Student ID</label>
+                                <input type="text" value="2025197779" disabled 
+                                       class="w-full p-3 border rounded-lg bg-gray-100">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Programme Code</label>
+                                <input type="text" value="CS266" 
+                                       class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Full Name</label>
+                            <input type="text" value="PUTRI ALIAH NATASYA BINTI HUSNULHILMI" 
+                                   class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Email</label>
+                                <input type="email" value="2025197779@student.uitm.edu.my" 
+                                       class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Phone Number</label>
+                                <input type="tel" value="011-2948 4693" 
+                                       class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pickup Address -->
+                <div class="gradient-card rounded-xl p-8 hover-lift">
+                    <h2 class="text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+                        <i class="fas fa-map-marker-alt"></i> Pickup Address
+                    </h2>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Address for Pickup</label>
+                        <textarea class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary h-40">Bilik D-08-01, Blok D
+Kolej Perindu 2
+UiTM Shah Alam
+40450 Shah Alam, Selangor</textarea>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white mt-12">
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <img src="https://images.seeklogo.com/logo-png/26/1/pusat-sukan-uitm-logo-png_seeklogo-264117.png" 
+                         alt="UiTM Logo" 
+                         class="h-8 w-auto" />
+                    <span class="text-xl font-bold">UiTM Marketplace</span>
+                </div>
+                <p class="text-gray-300 mb-4">© 2025 UiTM Marketplace. All rights reserved.</p>
+                <p class="text-sm text-gray-400">For UiTM students and staff only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const viewMode = document.getElementById('view-mode');
+        const editMode = document.getElementById('edit-mode');
+        const actionButtons = document.getElementById('action-buttons');
+
+        function renderActionButtons(isEditMode) {
+            actionButtons.innerHTML = '';
+            
+            if (isEditMode) {
+                actionButtons.innerHTML = `
+                    <button type="button" onclick="toggleEditMode(false)" 
+                            class="px-6 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors hover-lift font-semibold flex items-center gap-2">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="button" onclick="submitUpdate()" 
+                            class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors hover-lift font-semibold flex items-center gap-2">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                `;
+            } else {
+                actionButtons.innerHTML = `
+                    <button type="button" onclick="toggleEditMode(true)" 
+                            class="px-6 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/90 transition-colors hover-lift font-semibold flex items-center gap-2">
+                        <i class="fas fa-edit"></i> Edit Details
+                    </button>
+                `;
+            }
+        }
+        
+        function toggleEditMode(isEditing) {
+            if (isEditing) {
+                viewMode.style.display = 'none';
+                editMode.style.display = 'block';
+                renderActionButtons(true);
+            } else {
+                viewMode.style.display = 'block';
+                editMode.style.display = 'none';
+                renderActionButtons(false);
+            }
+        }
+
+        function submitUpdate() {
+            alert("Details updated successfully!");
+            toggleEditMode(false);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderActionButtons(false);
+        });
+    </script>
+</body>
+</html>

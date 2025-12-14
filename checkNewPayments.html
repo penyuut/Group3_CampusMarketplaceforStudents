@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Orders - UiTM Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#003366',
+                        secondary: '#8A2BE2',
+                        accent: '#DDA0DD',
+                        dark: '#1E293B',
+                        light: '#F8FAFC',
+                        warning: '#f39c12',
+                        success: '#27ae60',
+                        danger: '#e74c3c'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .hover-lift {
+                transform: translateY(0);
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            }
+            .status-border-PENDING { border-left: 4px solid #f39c12; }
+            .status-border-PREPARING { border-left: 4px solid #ffaa55; }
+            .status-border-SHIPPED { border-left: 4px solid #27ae60; }
+            .status-border-DELIVERED { border-left: 4px solid #27ae60; }
+            .status-border-COMPLETED { border-left: 4px solid #27ae60; }
+            .status-border-CANCELLED { border-left: 4px solid #e74c3c; }
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <a href="sellerDashboard.html" class="flex items-center space-x-2 text-primary hover:text-secondary transition-colors hover-lift px-4 py-2 rounded-lg bg-primary/5">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Dashboard</span>
+                </a>
+                <div class="flex items-center space-x-2">
+                    <img src="https://images.seeklogo.com/logo-png/26/1/pusat-sukan-uitm-logo-png_seeklogo-264117.png" alt="UiTM Logo" class="h-8 w-auto" />
+                    <span class="font-bold text-primary">Aliah's Orders</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        <!-- Header with Stats -->
+        <div class="mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                <div>
+                    <h1 class="text-3xl font-bold text-primary mb-2 flex items-center">
+                        <i class="fas fa-boxes mr-3"></i>
+                        Customer Orders
+                    </h1>
+                    <p class="text-gray-600">Manage pickup and COD orders for your 4 products</p>
+                    <div class="mt-2 flex items-center gap-4 text-sm">
+                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full">
+                            <i class="fas fa-graduation-cap mr-2"></i>Industrial Design (ID105)
+                        </span>
+                        <span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full">
+                            <i class="fas fa-map-marker-alt mr-2"></i>Block J, Kolej 10
+                        </span>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <!-- Status Filter -->
+                    <div class="relative">
+                        <select id="statusFilter" class="appearance-none w-full md:w-48 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent bg-white hover-lift">
+                            <option value="all">All Status</option>
+                            <option value="PENDING">Pending</option>
+                            <option value="PREPARING">Preparing</option>
+                            <option value="READY">Ready for Pickup</option>
+                            <option value="SHIPPED">Shipped</option>
+                            <option value="DELIVERED">Delivered</option>
+                            <option value="COMPLETED">Completed</option>
+                            <option value="CANCELLED">Cancelled</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <!-- Delivery Method Filter -->
+                    <div class="relative">
+                        <select id="deliveryFilter" class="appearance-none w-full md:w-48 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent bg-white hover-lift">
+                            <option value="all">All Delivery Methods</option>
+                            <option value="PICKUP">Pickup Only</option>
+                            <option value="COD">COD Only</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <button onclick="refreshOrders()" class="px-4 py-3 bg-secondary text-white rounded-lg font-medium hover:bg-secondary/90 transition-colors hover-lift flex items-center gap-2">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white rounded-xl p-4 shadow-sm hover-lift">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Total Orders</p>
+                            <h3 class="text-2xl font-bold text-primary" id="totalOrdersCount">4</h3>
+                        </div>
+                        <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-shopping-bag text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow-sm hover-lift">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Pending Orders</p>
+                            <h3 class="text-2xl font-bold text-warning" id="pendingOrdersCount">2</h3>
+                        </div>
+                        <div class="w-10 h-10 bg-warning/10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-clock text-warning"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow-sm hover-lift">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Completed Orders</p>
+                            <h3 class="text-2xl font-bold text-success" id="completedOrdersCount">2</h3>
+                        </div>
+                        <div class="w-10 h-10 bg-success/10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-check-circle text-success"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow-sm hover-lift">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Total Revenue</p>
+                            <h3 class="text-2xl font-bold text-secondary" id="totalRevenue">RM 2,079.50</h3>
+                        </div>
+                        <div class="w-10 h-10 bg-secondary/10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-money-bill-wave text-secondary"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pickup Orders Section -->
+        <div class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold text-primary flex items-center gap-2">
+                    <i class="fas fa-hand-holding-box"></i>
+                    Pickup Orders
+                </h2>
+                <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full" id="pickupCount">2 orders</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="pickupOrdersGrid">
+                <!-- Pickup cards will be populated here -->
+            </div>
+        </div>
+
+        <!-- COD Orders Section -->
+        <div class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold text-primary flex items-center gap-2">
+                    <i class="fas fa-truck"></i>
+                    Cash on Delivery Orders
+                </h2>
+                <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full" id="codCount">2 orders</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="codOrdersGrid">
+                <!-- COD cards will be populated here -->
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-12">
+            <div class="w-24 h-24 mx-auto mb-6 bg-gray-100 rounded-full flex items-center justify-center">
+                <i class="fas fa-box-open text-3xl text-gray-400"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-600 mb-2">No orders found</h3>
+            <p class="text-gray-500 mb-6">Try selecting different filters or check back later</p>
+        </div>
+        
+        <!-- Recent Sales Summary -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mt-8">
+            <h2 class="text-xl font-bold text-primary mb-4 flex items-center gap-2">
+                <i class="fas fa-chart-line"></i>
+                Recent Sales Summary
+            </h2>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="p-3 text-left text-gray-700 font-semibold">Product</th>
+                            <th class="p-3 text-left text-gray-700 font-semibold">Orders</th>
+                            <th class="p-3 text-left text-gray-700 font-semibold">Total Revenue</th>
+                            <th class="p-3 text-left text-gray-700 font-semibold">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y" id="salesSummaryBody">
+                        <!-- Sales summary will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-8 bg-primary text-white py-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <img src="https://images.seeklogo.com/logo-png/26/1/pusat-sukan-uitm-logo-png_seeklogo-264117.png" alt="UiTM Logo" class="h-10 w-auto" />
+                        <span class="text-xl font-bold">UITM Marketplace</span>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        A dedicated platform for UiTM students and staff to buy and sell pre-loved items.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="productDetail.html" class="text-gray-300 hover:text-white transition-colors">Products</a></li>
+                        <li><a href="sellerDashboard.html" class="text-gray-300 hover:text-white transition-colors">Seller Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-secondary"></i>
+                            <span class="text-gray-300">
+                                Universiti Teknologi MARA (UiTM)<br>
+                                40450 Shah Alam<br>
+                                Selangor Darul Ehsan<br>
+                                Malaysia
+                            </span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-secondary"></i>
+                            <span class="text-gray-300">(+60) 18 986 5575</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-secondary"></i>
+                            <span class="text-gray-300">marketplace@uitm.edu.my</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/20 pt-8 text-center text-gray-400 text-sm">
+                <p>© 2025 UITM Marketplace. For UiTM students and staff only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Updated order data to match the buyer's "My Orders" page
+        const orders = {
+            pickup: [
+                {
+                    orderID: "ORD-101",
+                    productID: "PROD-AL001",
+                    title: "Dell Inspiron 14 Laptop",
+                    buyerName: "Muhammad Ali bin Hassan",
+                    buyerProgramme: "Business Administration (BA101)",
+                    buyerPhone: "014-1122334",
+                    orderDate: "2025-12-05",
+                    status: "COMPLETED",
+                    pickupSchedule: "2025-12-05 @ 14:00",
+                    statusClass: "bg-success text-white",
+                    price: "RM 2,000.00",
+                    quantity: 1,
+                    paymentMethod: "Cash on Pickup",
+                    pickupLocation: "Block 2, Kolej Kediaman Perindu, UiTM Shah Alam",
+                    productImage: "images/sample1.jpg",
+                    category: "Electronics",
+                    condition: "Like New"
+                },
+                {
+                    orderID: "ORD-104",
+                    productID: "PROD-AL002",
+                    title: "Wireless Earbuds",
+                    buyerName: "Wong Siew Lin",
+                    buyerProgramme: "Civil Engineering (CE180)",
+                    buyerPhone: "012-6677889",
+                    orderDate: "2025-12-11",
+                    status: "PENDING",
+                    pickupSchedule: "2025-12-15 @ 17:30",
+                    statusClass: "bg-warning text-white",
+                    price: "RM 59.90",
+                    quantity: 1,
+                    paymentMethod: "Cash on Pickup",
+                    pickupLocation: "Block 10, Kolej Kediaman Meranti, UiTM Shah Alam",
+                    productImage: "images/sample2.jpg",
+                    category: "Electronics",
+                    condition: "New"
+                }
+            ],
+            cod: [
+                {
+                    orderID: "ORD-102",
+                    productID: "PROD-AL003",
+                    title: "Canvas Backpack",
+                    buyerName: "Siti Nurhaliza binti Kamal",
+                    buyerProgramme: "Electrical Engineering (EE210)",
+                    buyerPhone: "013-9876543",
+                    orderDate: "2025-12-03",
+                    status: "SHIPPED",
+                    statusClass: "bg-success text-white",
+                    price: "RM 79.50",
+                    quantity: 1,
+                    paymentMethod: "Cash on Delivery",
+                    deliveryAddress: "Block 7, Kolej Kediaman Mawar, UiTM Shah Alam",
+                    productImage: "images/sample3.jpg",
+                    category: "Accessories",
+                    condition: "New"
+                },
+                {
+                    orderID: "ORD-103",
+                    productID: "PROD-AL004",
+                    title: "Smart LED Desk Lamp",
+                    buyerName: "Ahmad Faiz bin Ismail",
+                    buyerProgramme: "Mechanical Engineering (ME150)",
+                    buyerPhone: "011-3344556",
+                    orderDate: "2025-12-08",
+                    status: "PENDING",
+                    statusClass: "bg-warning text-white",
+                    price: "RM 15.00",
+                    quantity: 1,
+                    paymentMethod: "Cash on Delivery",
+                    deliveryAddress: "Block 4, Kolej Kediaman Perindu 4, UiTM Shah Alam",
+                    productImage: "images/sample4.jpg",
+                    category: "Electronics",
+                    condition: "Like New"
+                }
+            ]
+        };
+
+        // Product sales data for summary table
+        const productSales = [
+            {
+                id: 1,
+                name: "Dell Inspiron 14 Laptop",
+                category: "Electronics",
+                image: "images/sample1.jpg",
+                orders: 1,
+                revenue: 2000.00,
+                status: "COMPLETED",
+                statusClass: "bg-success/10 text-success"
+            },
+            {
+                id: 2,
+                name: "Wireless Earbuds",
+                category: "Electronics",
+                image: "images/sample2.jpg",
+                orders: 1,
+                revenue: 59.90,
+                status: "PENDING",
+                statusClass: "bg-warning/10 text-warning"
+            },
+            {
+                id: 3,
+                name: "Canvas Backpack",
+                category: "Accessories",
+                image: "images/sample3.jpg",
+                orders: 1,
+                revenue: 79.50,
+                status: "SHIPPED",
+                statusClass: "bg-success/10 text-success"
+            },
+            {
+                id: 4,
+                name: "Smart LED Desk Lamp",
+                category: "Electronics",
+                image: "images/sample4.jpg",
+                orders: 1,
+                revenue: 15.00,
+                status: "PENDING",
+                statusClass: "bg-warning/10 text-warning"
+            }
+        ];
+
+        // Format price function
+        function formatPrice(price) {
+            return 'RM ' + parseFloat(price).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+        }
+
+        // Update stats function
+        function updateStats() {
+            let totalOrders = orders.pickup.length + orders.cod.length;
+            let pendingOrders = 0;
+            let completedOrders = 0;
+            let totalRevenue = 0;
+
+            // Count pickup orders
+            orders.pickup.forEach(order => {
+                if (order.status === 'PENDING') pendingOrders++;
+                if (order.status === 'COMPLETED' || order.status === 'DELIVERED') {
+                    completedOrders++;
+                    totalRevenue += parseFloat(order.price.replace('RM ', '').replace(',', ''));
+                }
+            });
+
+            // Count COD orders
+            orders.cod.forEach(order => {
+                if (order.status === 'PENDING') pendingOrders++;
+                if (order.status === 'SHIPPED' || order.status === 'DELIVERED' || order.status === 'COMPLETED') {
+                    completedOrders++;
+                    totalRevenue += parseFloat(order.price.replace('RM ', '').replace(',', ''));
+                }
+            });
+
+            // Update DOM
+            document.getElementById('totalOrdersCount').textContent = totalOrders;
+            document.getElementById('pendingOrdersCount').textContent = pendingOrders;
+            document.getElementById('completedOrdersCount').textContent = completedOrders;
+            document.getElementById('totalRevenue').textContent = formatPrice(totalRevenue);
+        }
+
+        // Render orders function
+        function renderOrders() {
+            const statusFilter = document.getElementById('statusFilter').value;
+            const deliveryFilter = document.getElementById('deliveryFilter').value;
+            const pickupGrid = document.getElementById('pickupOrdersGrid');
+            const codGrid = document.getElementById('codOrdersGrid');
+            const emptyState = document.getElementById('emptyState');
+            
+            // Clear existing content
+            pickupGrid.innerHTML = '';
+            codGrid.innerHTML = '';
+            
+            let pickupCount = 0;
+            let codCount = 0;
+            
+            // Render pickup orders
+            if (deliveryFilter === 'all' || deliveryFilter === 'PICKUP') {
+                orders.pickup.forEach(order => {
+                    if (statusFilter === 'all' || order.status === statusFilter) {
+                        const [date, time] = order.pickupSchedule ? order.pickupSchedule.split(' @ ') : ['N/A', 'N/A'];
+                        
+                        const card = document.createElement('div');
+                        card.className = `bg-white rounded-xl shadow-sm p-6 hover-lift status-border-${order.status}`;
+                        card.innerHTML = `
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <span class="font-mono font-bold text-primary">${order.orderID}</span>
+                                    <h3 class="font-bold text-lg mt-1">${order.title}</h3>
+                                    <div class="flex items-center gap-2 mt-1">
+                                        <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">${order.category}</span>
+                                        <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">${order.condition}</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${order.statusClass}">
+                                        ${order.status}
+                                    </span>
+                                    <p class="text-lg font-bold text-primary mt-2">${order.price}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-start">
+                                    <i class="fas fa-user text-gray-400 w-6 mt-1"></i>
+                                    <div class="ml-2">
+                                        <p class="font-medium">${order.buyerName}</p>
+                                        <p class="text-sm text-gray-500">${order.buyerProgramme}</p>
+                                        <p class="text-sm text-gray-500"><i class="fas fa-phone mr-1"></i>${order.buyerPhone}</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-calendar text-gray-400 w-6"></i>
+                                    <span class="ml-2">Ordered: <strong>${order.orderDate}</strong></span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-clock text-gray-400 w-6"></i>
+                                    <span class="ml-2">Pickup: <strong>${date} @ ${time}</strong></span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-map-marker-alt text-gray-400 w-6"></i>
+                                    <span class="ml-2">Location: <strong>${order.pickupLocation}</strong></span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-money-bill text-gray-400 w-6"></i>
+                                    <span class="ml-2">Payment: <strong>${order.paymentMethod}</strong></span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-3">
+                                <a href="pickupStatus.html?orderID=${order.orderID}" 
+                                   class="flex-1 text-center px-4 py-2 bg-secondary text-white rounded-lg font-medium hover:bg-secondary/90 transition-colors">
+                                    <i class="fas fa-edit mr-2"></i>
+                                    ${order.status === 'COMPLETED' || order.status === 'DELIVERED' ? 'View Details' : 'Manage Pickup'}
+                                </a>
+                                <button onclick="contactBuyer('${order.orderID}', '${order.buyerName}', '${order.buyerPhone}')" 
+                                        class="px-4 py-2 border border-secondary text-secondary rounded-lg font-medium hover:bg-secondary hover:text-white transition-colors">
+                                    <i class="fas fa-comment"></i>
+                                </button>
+                            </div>
+                        `;
+                        pickupGrid.appendChild(card);
+                        pickupCount++;
+                    }
+                });
+            }
+            
+            // Render COD orders
+            if (deliveryFilter === 'all' || deliveryFilter === 'COD') {
+                orders.cod.forEach(order => {
+                    if (statusFilter === 'all' || order.status === statusFilter) {
+                        const card = document.createElement('div');
+                        card.className = `bg-white rounded-xl shadow-sm p-6 hover-lift status-border-${order.status}`;
+                        card.innerHTML = `
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <span class="font-mono font-bold text-primary">${order.orderID}</span>
+                                    <h3 class="font-bold text-lg mt-1">${order.title}</h3>
+                                    <div class="flex items-center gap-2 mt-1">
+                                        <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">${order.category}</span>
+                                        <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">${order.condition}</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${order.statusClass}">
+                                        ${order.status}
+                                    </span>
+                                    <p class="text-lg font-bold text-primary mt-2">${order.price}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-start">
+                                    <i class="fas fa-user text-gray-400 w-6 mt-1"></i>
+                                    <div class="ml-2">
+                                        <p class="font-medium">${order.buyerName}</p>
+                                        <p class="text-sm text-gray-500">${order.buyerProgramme}</p>
+                                        <p class="text-sm text-gray-500"><i class="fas fa-phone mr-1"></i>${order.buyerPhone}</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-calendar text-gray-400 w-6"></i>
+                                    <span class="ml-2">Ordered: <strong>${order.orderDate}</strong></span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-truck text-gray-400 w-6"></i>
+                                    <span class="ml-2">Delivery: <strong>Cash on Delivery</strong></span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-map-marker-alt text-gray-400 w-6"></i>
+                                    <span class="ml-2">Address: <strong>${order.deliveryAddress}</strong></span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-money-bill text-gray-400 w-6"></i>
+                                    <span class="ml-2">Payment: <strong>${order.paymentMethod}</strong></span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-3">
+                                <a href="orderStatus.html?orderID=${order.orderID}" 
+                                   class="flex-1 text-center px-4 py-2 bg-secondary text-white rounded-lg font-medium hover:bg-secondary/90 transition-colors">
+                                    <i class="fas fa-search mr-2"></i>
+                                    View Details
+                                </a>
+                                <button onclick="contactBuyer('${order.orderID}', '${order.buyerName}', '${order.buyerPhone}')" 
+                                        class="px-4 py-2 border border-secondary text-secondary rounded-lg font-medium hover:bg-secondary hover:text-white transition-colors">
+                                    <i class="fas fa-comment"></i>
+                                </button>
+                            </div>
+                        `;
+                        codGrid.appendChild(card);
+                        codCount++;
+                    }
+                });
+            }
+            
+            // Update counts
+            document.getElementById('pickupCount').textContent = pickupCount + ' order' + (pickupCount !== 1 ? 's' : '');
+            document.getElementById('codCount').textContent = codCount + ' order' + (codCount !== 1 ? 's' : '');
+            
+            // Show/hide empty state
+            if (pickupCount === 0 && codCount === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        // Render sales summary
+        function renderSalesSummary() {
+            const salesSummaryBody = document.getElementById('salesSummaryBody');
+            salesSummaryBody.innerHTML = '';
+
+            productSales.forEach(product => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="p-3">
+                        <div class="flex items-center gap-3">
+                            <img src="${product.image}" alt="${product.name}" class="w-12 h-12 object-cover rounded">
+                            <div>
+                                <p class="font-semibold">${product.name}</p>
+                                <p class="text-sm text-gray-500">${product.category}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="p-3">
+                        <span class="font-semibold">${product.orders} order${product.orders !== 1 ? 's' : ''}</span>
+                    </td>
+                    <td class="p-3">
+                        <span class="font-bold text-primary">${formatPrice(product.revenue)}</span>
+                    </td>
+                    <td class="p-3">
+                        <span class="px-3 py-1 ${product.statusClass} rounded-full text-sm font-medium">
+                            ${product.status}
+                        </span>
+                    </td>
+                `;
+                salesSummaryBody.appendChild(row);
+            });
+        }
+        
+        // Contact buyer function
+        function contactBuyer(orderId, buyerName, buyerPhone) {
+            const message = `Contact buyer ${buyerName} (Order: ${orderId})\nPhone: ${buyerPhone}\n\nIn a real app, this would open a chat window.`;
+            alert(message);
+        }
+        
+        // Refresh function
+        function refreshOrders() {
+            const refreshBtn = event.target.closest('button');
+            const originalHtml = refreshBtn.innerHTML;
+            refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+            refreshBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                refreshBtn.innerHTML = originalHtml;
+                refreshBtn.disabled = false;
+                
+                // Show notification
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-4 right-4 bg-success text-white px-4 py-2 rounded-lg shadow-lg z-50 animate-bounce';
+                notification.innerHTML = '<i class="fas fa-check-circle mr-2"></i> Orders refreshed!';
+                document.body.appendChild(notification);
+                
+                setTimeout(() => notification.remove(), 3000);
+                
+                // Re-render orders
+                renderOrders();
+                updateStats();
+            }, 1000);
+        }
+        
+        // Filter functionality
+        document.getElementById('statusFilter').addEventListener('change', renderOrders);
+        document.getElementById('deliveryFilter').addEventListener('change', renderOrders);
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderOrders();
+            renderSalesSummary();
+            updateStats();
+        });
+    </script>
+</body>
+</html>

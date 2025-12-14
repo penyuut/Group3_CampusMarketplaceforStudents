@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders - UiTM Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#003366',
+                        secondary: '#8A2BE2',
+                        accent: '#DDA0DD',
+                        dark: '#1E293B',
+                        light: '#F8FAFC',
+                        warning: '#f39c12',
+                        success: '#27ae60',
+                        danger: '#e74c3c'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .hover-lift {
+                transform: translateY(0);
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <a href="buyerDashboard.html" class="flex items-center space-x-2 text-primary hover:text-secondary transition-colors hover-lift px-4 py-2 rounded-lg bg-primary/5">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Dashboard</span>
+                </a>
+                <div class="flex items-center space-x-2">
+                    <img src="https://images.seeklogo.com/logo-png/26/1/pusat-sukan-uitm-logo-png_seeklogo-264117.png" alt="UiTM Logo" class="h-8 w-auto" />
+                    <span class="font-bold text-primary">My Orders</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header with Category Filter -->
+        <div class="mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                <div>
+                    <h1 class="text-3xl font-bold text-primary mb-2 flex items-center">
+                        <i class="fas fa-box-open mr-3"></i>
+                        My Order History
+                    </h1>
+                    <p class="text-gray-600">Track and manage your purchases</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <!-- Category Filter Dropdown -->
+                    <div class="relative">
+                        <select id="categoryFilter" class="appearance-none w-full md:w-64 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent bg-white hover-lift">
+                            <option value="all">All Order Types</option>
+                            <option value="pickup">Pickup Orders</option>
+                            <option value="cod">Cash on Delivery</option>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <button onclick="refreshOrders()" class="px-4 py-3 bg-secondary text-white rounded-lg font-medium hover:bg-secondary/90 transition-colors hover-lift flex items-center gap-2">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pickup Orders Section -->
+        <div class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold text-primary flex items-center gap-2">
+                    <i class="fas fa-hand-holding-box"></i>
+                    Pickup Orders
+                </h2>
+                <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full" id="pickupCount">2 orders</span>
+            </div>
+
+            <div class="overflow-hidden rounded-xl shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-primary text-white">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Order ID</th>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Product</th>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Order Date</th>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Scheduled Pickup</th>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Total (RM)</th>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Seller</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="pickupOrdersBody">
+                            <!-- Orders will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- COD Orders Section -->
+        <div class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold text-primary flex items-center gap-2">
+                    <i class="fas fa-truck"></i>
+                    Cash on Delivery Orders
+                </h2>
+                <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full" id="codCount">2 orders</span>
+            </div>
+
+            <div class="overflow-hidden rounded-xl shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-primary text-white">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Order ID</th>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Product</th>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Order Date</th>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Delivery</th>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Total (RM)</th>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Seller</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="codOrdersBody">
+                            <!-- Orders will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-12">
+            <div class="w-24 h-24 mx-auto mb-6 bg-gray-100 rounded-full flex items-center justify-center">
+                <i class="fas fa-clipboard-list text-3xl text-gray-400"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-600 mb-2">No orders found</h3>
+            <p class="text-gray-500 mb-6">Try selecting a different filter or check back later</p>
+            <a href="browseProducts.html" class="inline-flex items-center gap-2 px-6 py-3 bg-secondary text-white rounded-lg font-medium hover:bg-secondary/90 transition-colors hover-lift">
+                <i class="fas fa-shopping-bag"></i>
+                Browse Products
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-8 bg-primary text-white py-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <img src="https://images.seeklogo.com/logo-png/26/1/pusat-sukan-uitm-logo-png_seeklogo-264117.png" alt="UiTM Logo" class="h-10 w-auto" />
+                        <span class="text-xl font-bold">UITM Marketplace</span>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        A dedicated platform for UiTM students and staff to buy and sell pre-loved items.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="browseProducts.html" class="text-gray-300 hover:text-white transition-colors">Products</a></li>
+                        <li><a href="buyerDashboard.html" class="text-gray-300 hover:text-white transition-colors">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-secondary"></i>
+                            <span class="text-gray-300">
+                                Universiti Teknologi MARA (UiTM)<br>
+                                40450 Shah Alam<br>
+                                Selangor Darul Ehsan<br>
+                                Malaysia
+                            </span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-secondary"></i>
+                            <span class="text-gray-300">(+60) 18 986 5575</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-secondary"></i>
+                            <span class="text-gray-300">marketplace@uitm.edu.my</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/20 pt-8 text-center text-gray-400 text-sm">
+                <p>© 2025 UITM Marketplace. For UiTM students and staff only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Updated order data to match products from other pages
+        // Using products 1-4 which are sold by Putri Aliah Natasya
+        const orders = {
+            pickup: [
+                {
+                    id: "#ORD-101",
+                    product: "Dell Inspiron 14 Laptop",
+                    orderDate: "2025-12-05",
+                    pickupTime: "Collected @ 14:00",
+                    total: "2000.00",
+                    status: "COMPLETED",
+                    statusClass: "bg-success text-white",
+                    seller: "Putri Aliah Natasya",
+                    productId: 1
+                },
+                {
+                    id: "#ORD-104",
+                    product: "Wireless Earbuds",
+                    orderDate: "2025-12-11",
+                    pickupTime: "2025-12-15 @ 17:30",
+                    total: "59.90",
+                    status: "PENDING",
+                    statusClass: "bg-warning text-white",
+                    seller: "Putri Aliah Natasya",
+                    productId: 2
+                }
+            ],
+            cod: [
+                {
+                    id: "#ORD-102",
+                    product: "Canvas Backpack",
+                    orderDate: "2025-12-03",
+                    delivery: "COD",
+                    total: "79.50",
+                    status: "SHIPPED",
+                    statusClass: "bg-success text-white",
+                    seller: "Putri Aliah Natasya",
+                    productId: 3
+                },
+                {
+                    id: "#ORD-103",
+                    product: "Smart LED Desk Lamp",
+                    orderDate: "2025-12-08",
+                    delivery: "COD",
+                    total: "15.00",
+                    status: "PENDING",
+                    statusClass: "bg-warning text-white",
+                    seller: "Putri Aliah Natasya",
+                    productId: 4
+                }
+            ]
+        };
+
+        // Helper function to format price (same as in other pages)
+        function formatPrice(price) {
+            return 'RM ' + parseFloat(price).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+        }
+
+        // Render orders function
+        function renderOrders() {
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const pickupBody = document.getElementById('pickupOrdersBody');
+            const codBody = document.getElementById('codOrdersBody');
+            const emptyState = document.getElementById('emptyState');
+            
+            // Clear existing content
+            pickupBody.innerHTML = '';
+            codBody.innerHTML = '';
+            
+            let pickupCount = 0;
+            let codCount = 0;
+            
+            // Render pickup orders based on filter
+            if (categoryFilter === 'all' || categoryFilter === 'pickup' || 
+                (categoryFilter === 'pending' && orders.pickup.some(o => o.status === 'PENDING')) ||
+                (categoryFilter === 'completed' && orders.pickup.some(o => o.status === 'COMPLETED'))) {
+                
+                orders.pickup.forEach(order => {
+                    if (categoryFilter === 'all' || 
+                        categoryFilter === 'pickup' ||
+                        (categoryFilter === 'pending' && order.status === 'PENDING') ||
+                        (categoryFilter === 'completed' && order.status === 'COMPLETED')) {
+                        
+                        const row = document.createElement('tr');
+                        row.className = 'hover:bg-gray-50 transition-colors';
+                        row.innerHTML = `
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <a href="productDetail.html?itemID=${order.productId}" class="font-mono font-bold text-primary hover:text-secondary transition-colors">
+                                    ${order.id}
+                                </a>
+                            </td>
+                            <td class="px-6 py-4">
+                                <a href="productDetail.html?itemID=${order.productId}" class="font-medium text-dark hover:text-secondary transition-colors">
+                                    ${order.product}
+                                </a>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                ${order.orderDate}
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="font-medium ${order.status === 'COMPLETED' ? 'text-success' : 'text-primary'}">
+                                    ${order.pickupTime}
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap font-bold text-primary">
+                                ${formatPrice(order.total)}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${order.statusClass}">
+                                    ${order.status}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-600">
+                                    ${order.seller}
+                                </div>
+                            </td>
+                        `;
+                        pickupBody.appendChild(row);
+                        pickupCount++;
+                    }
+                });
+            }
+            
+            // Render COD orders based on filter
+            if (categoryFilter === 'all' || categoryFilter === 'cod' ||
+                (categoryFilter === 'pending' && orders.cod.some(o => o.status === 'PENDING')) ||
+                (categoryFilter === 'completed' && orders.cod.some(o => o.status === 'SHIPPED'))) {
+                
+                orders.cod.forEach(order => {
+                    if (categoryFilter === 'all' || 
+                        categoryFilter === 'cod' ||
+                        (categoryFilter === 'pending' && order.status === 'PENDING') ||
+                        (categoryFilter === 'completed' && order.status === 'SHIPPED')) {
+                        
+                        const row = document.createElement('tr');
+                        row.className = 'hover:bg-gray-50 transition-colors';
+                        row.innerHTML = `
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <a href="productDetail.html?itemID=${order.productId}" class="font-mono font-bold text-primary hover:text-secondary transition-colors">
+                                    ${order.id}
+                                </a>
+                            </td>
+                            <td class="px-6 py-4">
+                                <a href="productDetail.html?itemID=${order.productId}" class="font-medium text-dark hover:text-secondary transition-colors">
+                                    ${order.product}
+                                </a>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                ${order.orderDate}
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="font-medium">${order.delivery}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap font-bold text-primary">
+                                ${formatPrice(order.total)}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${order.statusClass}">
+                                    ${order.status}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-600">
+                                    ${order.seller}
+                                </div>
+                            </td>
+                        `;
+                        codBody.appendChild(row);
+                        codCount++;
+                    }
+                });
+            }
+            
+            // Update counts
+            document.getElementById('pickupCount').textContent = pickupCount + ' order' + (pickupCount !== 1 ? 's' : '');
+            document.getElementById('codCount').textContent = codCount + ' order' + (codCount !== 1 ? 's' : '');
+            
+            // Show/hide empty state
+            if (pickupCount === 0 && codCount === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+        
+        // Filter functionality
+        document.getElementById('categoryFilter').addEventListener('change', renderOrders);
+        
+        // Refresh function
+        function refreshOrders() {
+            const refreshBtn = event.target.closest('button');
+            const originalHtml = refreshBtn.innerHTML;
+            refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+            refreshBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                refreshBtn.innerHTML = originalHtml;
+                refreshBtn.disabled = false;
+                
+                // Show notification
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-4 right-4 bg-success text-white px-4 py-2 rounded-lg shadow-lg z-50 animate-bounce';
+                notification.innerHTML = '<i class="fas fa-check-circle mr-2"></i> Orders refreshed!';
+                document.body.appendChild(notification);
+                
+                setTimeout(() => notification.remove(), 3000);
+            }, 1000);
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', renderOrders);
+    </script>
+</body>
+</html>

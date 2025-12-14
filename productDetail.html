@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | UiTM Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#003366',
+                        secondary: '#8A2BE2',
+                        accent: '#DDA0DD',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .hover-lift {
+            transform: translateY(0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+        }
+        .gradient-border {
+            border: 2px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(45deg, #003366, #8A2BE2) border-box;
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50 text-dark min-h-screen">
+    <!-- Header - UPDATED FOR LOGGED IN USER -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <nav class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <img src="https://images.seeklogo.com/logo-png/26/1/pusat-sukan-uitm-logo-png_seeklogo-264117.png" 
+                     alt="UiTM Logo" 
+                     class="h-10 w-auto" />
+                <span class="text-xl font-bold text-primary">UiTM Marketplace</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="font-medium text-primary hover:text-secondary transition-colors">Home</a>
+                <a href="browseProducts.html" class="font-medium text-gray-600 hover:text-secondary transition-colors">Products</a>
+                <a href="buyerDashboard.html" class="font-medium text-gray-600 hover:text-secondary transition-colors">Dashboard</a>
+                <a href="myOrders.html" class="font-medium text-gray-600 hover:text-secondary transition-colors">My Orders</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                  
+                <!-- Cart Icon -->
+                <a href="viewCart.html" class="relative p-2 text-primary hover:text-secondary transition-colors">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span class="absolute -top-1 -right-1 bg-secondary text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">2</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Back Button - ALWAYS GOES TO BUYER DASHBOARD SINCE USER IS LOGGED IN -->
+        <a href="buyerDashboard.html" class="inline-flex items-center gap-2 mb-6 px-4 py-2 bg-gray-200 text-dark rounded-lg hover:bg-gray-300 transition-colors hover-lift font-medium">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="p-8">
+                <!-- Product Title -->
+                <h1 id="product-title" class="text-3xl font-bold text-primary mb-2"></h1>
+                <div class="flex items-center gap-4 mb-6">
+                    <span id="product-category" class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium"></span>
+                    <span id="product-condition" class="px-3 py-1 bg-secondary/10 text-secondary rounded-full text-sm font-medium"></span>
+                    <span id="product-status" class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium"></span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Product Image -->
+                    <div class="space-y-4">
+                        <div class="rounded-xl overflow-hidden shadow-lg hover-lift">
+                            <img id="product-image" src="" alt="Product Image" class="w-full h-96 object-cover">
+                        </div>
+                        <div class="grid grid-cols-4 gap-2">
+                            <div class="aspect-square rounded-lg overflow-hidden border-2 border-transparent hover:border-primary cursor-pointer">
+                                <img id="product-image-thumb" src="" alt="Thumbnail" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="space-y-6">
+                        <!-- Price Section -->
+                        <div class="gradient-border p-6 rounded-lg">
+                            <p class="text-gray-600 mb-2">Price</p>
+                            <div class="flex items-center justify-between">
+                                <span id="product-price" class="text-4xl font-bold text-secondary"></span>
+                                <span class="text-lg text-gray-600">Available: <span id="product-quantity" class="font-bold"></span> units</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-2">Posted on: <span id="product-date"></span></p>
+                        </div>
+
+                        <!-- Key Features -->
+                        <div class="space-y-4">
+                            <h3 class="text-xl font-bold text-primary">Product Details</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <p class="text-gray-600 text-sm">Category</p>
+                                    <p id="product-category-display" class="font-semibold"></p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <p class="text-gray-600 text-sm">Condition</p>
+                                    <p id="product-condition-display" class="font-semibold"></p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <p class="text-gray-600 text-sm">Quantity Available</p>
+                                    <p id="product-quantity-display" class="font-semibold"></p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <p class="text-gray-600 text-sm">Status</p>
+                                    <p id="product-status-display" class="font-semibold text-green-600"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Seller Info - UPDATED FOR DETAILED SELLER INFORMATION -->
+                        <div class="bg-gray-50 p-6 rounded-lg">
+                            <h3 class="text-lg font-bold text-primary mb-4">Seller Information</h3>
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-user-graduate text-primary text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p id="seller-name" class="font-semibold text-lg"></p>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-3">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-graduation-cap text-gray-500 mr-3 w-5"></i>
+                                            <span id="seller-programme" class="text-gray-700"></span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fas fa-phone text-gray-500 mr-3 w-5"></i>
+                                            <span id="seller-phone" class="text-gray-700"></span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fas fa-id-card text-gray-500 mr-3 w-5"></i>
+                                            <span id="seller-programmeCode" class="text-gray-700"></span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fas fa-map-marker-alt text-gray-500 mr-3 w-5"></i>
+                                            <span id="seller-address" class="text-gray-700"></span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-university text-gray-500 mr-3 w-5"></i>
+                                            <span id="seller-faculty" class="text-gray-700"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div>
+                            <h3 class="text-xl font-bold text-primary mb-3">Description</h3>
+                            <div class="bg-gray-50 p-6 rounded-lg">
+                                <p id="product-description" class="text-gray-700 leading-relaxed"></p>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons - UPDATED: NO LOGIN REQUIRED -->
+                        <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                            <button id="add-to-cart-btn" 
+                                    class="flex-1 px-6 py-4 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors hover-lift font-semibold text-lg flex items-center justify-center gap-3">
+                                <i class="fas fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+                            <button id="make-payment-btn" 
+                                    class="flex-1 px-6 py-4 bg-gradient-to-r from-secondary to-purple-600 text-white rounded-lg hover:opacity-90 transition-all hover-lift font-semibold text-lg flex items-center justify-center gap-3">
+                                <i class="fas fa-credit-card"></i>
+                                Buy Now
+                            </button>
+                        </div>
+
+                        <!-- Purchase Options -->
+                        <div class="bg-white border border-gray-200 rounded-lg p-6">
+                            <h3 class="text-lg font-bold text-primary mb-4">Purchase Options</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-secondary/10 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-hand-holding-box text-secondary"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold">Campus Pickup</p>
+                                            <p class="text-sm text-gray-600">Meet seller at designated campus location</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-green-600 font-semibold">Available</span>
+                                </div>
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-secondary/10 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-truck text-secondary"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold">Cash on Delivery (COD)</p>
+                                            <p class="text-sm text-gray-600">Pay when item is delivered to your location</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-green-600 font-semibold">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Safety Note -->
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-shield-alt text-blue-500 mt-1"></i>
+                                <div>
+                                    <p class="font-semibold text-blue-800">Safe Transaction Tips</p>
+                                    <p class="text-sm text-blue-700">• Meet in campus public areas • Verify product condition • Use UiTM Marketplace chat</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white mt-12">
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <img src="https://images.seeklogo.com/logo-png/26/1/pusat-sukan-uitm-logo-png_seeklogo-264117.png" 
+                         alt="UiTM Logo" 
+                         class="h-8 w-auto" />
+                    <span class="text-xl font-bold">UiTM Marketplace</span>
+                </div>
+                <p class="text-gray-300 mb-4">© 2025 UiTM Marketplace. All rights reserved.</p>
+                <p class="text-sm text-gray-400">For UiTM students and staff only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Read the itemID from the URL (e.g., productDetail.html?itemID=5)
+        const params = new URLSearchParams(window.location.search);
+        const itemID = params.get('itemID');
+
+        // 2. COMPLETE PRODUCT DATABASE - UPDATED TO MATCH buyerDashboard.html and browseProducts.html
+        // Updated: Products 1, 2, 3, 4 now have Putri Aliah Natasya as seller
+        const products = {
+            1: {
+                title: "Dell Inspiron 14 Laptop",
+                category: "Laptop",
+                condition: "Preloved",
+                quantity: 1,
+                price: 2000.00,
+                datePosted: "2025-12-01",
+                status: "AVAILABLE",
+                description: "Good condition laptop for students. Perfect for everyday tasks like web browsing, office work, and light media. Comes with 8GB RAM and 256GB SSD.",
+                image: "images/sample1.jpg",
+                seller: {
+                    name: "Putri Aliah Natasya",
+                    programme: "Computer Science (CS)",
+                    programmeCode: "CS110",
+                    phone: "011-2233445",
+                    address: "Blok 3, Kolej Melati, UiTM Shah Alam",
+                    faculty: "Faculty of Computer and Mathematical Sciences"
+                }
+            },
+            2: {
+                title: "Wireless Earbuds",
+                category: "Electronics",
+                condition: "New",
+                quantity: 1,
+                price: 59.90,
+                datePosted: "2025-12-02",
+                status: "AVAILABLE",
+                description: "Brand new wireless earbuds with clear sound quality and good battery life. Perfect for studying or commuting.",
+                image: "images/sample2.jpg",
+                seller: {
+                    name: "Putri Aliah Natasya",
+                    programme: "Computer Science (CS)",
+                    programmeCode: "CS110",
+                    phone: "011-2233445",
+                    address: "Blok 3, Kolej Melati, UiTM Shah Alam",
+                    faculty: "Faculty of Computer and Mathematical Sciences"
+                }
+            },
+            3: {
+                title: "Canvas Backpack",
+                category: "Accessories",
+                condition: "New",
+                quantity: 1,
+                price: 79.50,
+                datePosted: "2025-12-03",
+                status: "AVAILABLE",
+                description: "Stylish and durable canvas backpack for campus. Multiple compartments for books, laptop, and stationery.",
+                image: "images/sample3.jpg",
+                seller: {
+                    name: "Putri Aliah Natasya",
+                    programme: "Computer Science (CS)",
+                    programmeCode: "CS110",
+                    phone: "011-2233445",
+                    address: "Blok 3, Kolej Melati, UiTM Shah Alam",
+                    faculty: "Faculty of Computer and Mathematical Sciences"
+                }
+            },
+            4: {
+                title: "Smart LED Desk Lamp",
+                category: "Electronics",
+                condition: "Like New",
+                quantity: 1,
+                price: 15.00,
+                datePosted: "2025-12-04",
+                status: "AVAILABLE",
+                description: "Adjustable desk lamp with multiple brightness settings. Perfect for late-night study sessions.",
+                image: "images/sample4.jpg",
+                seller: {
+                    name: "Putri Aliah Natasya",
+                    programme: "Computer Science (CS)",
+                    programmeCode: "CS110",
+                    phone: "011-2233445",
+                    address: "Blok 3, Kolej Melati, UiTM Shah Alam",
+                    faculty: "Faculty of Computer and Mathematical Sciences"
+                }
+            },
+            5: {
+                title: "German Level II Textbook",
+                category: "Textbooks",
+                condition: "New",
+                quantity: 3,
+                price: 45.00,
+                datePosted: "2025-12-05",
+                status: "AVAILABLE",
+                description: "Complete German Level II textbook with exercises, vocabulary lists, and audio CD. Perfect for language students.",
+                image: "images/german.webp",
+                seller: {
+                    name: "Hasya Dini",
+                    programme: "Modern Languages",
+                    programmeCode: "ML202",
+                    phone: "016-7788990",
+                    address: "Puncak 7 Residence",
+                    faculty: "Faculty of Languages and Linguistics"
+                }
+            },
+            6: {
+                title: "Nike Running Shoes",
+                category: "Footwear",
+                condition: "Preloved",
+                quantity: 1,
+                price: 180.00,
+                datePosted: "2025-12-06",
+                status: "AVAILABLE",
+                description: "Comfortable running shoes in good condition. Size 9. Ideal for campus, gym, or sports activities.",
+                image: "images/nike.jpg",
+                seller: {
+                    name: "Farah Delisya",
+                    programme: "Sports Science",
+                    programmeCode: "SS101",
+                    phone: "017-9900112",
+                    address: "Block F, Kolej Kediaman 6, UiTM Shah Alam",
+                    faculty: "Faculty of Sports Science and Recreation"
+                }
+            },
+            7: {
+                title: "UiTM Logo Keychain",
+                category: "Accessories",
+                condition: "New",
+                quantity: 15,
+                price: 12.50,
+                datePosted: "2025-12-07",
+                status: "AVAILABLE",
+                description: "Official UiTM branded keychain. Durable metal construction with enamel logo. A great souvenir or gift.",
+                image: "images/keychain.jpg",
+                seller: {
+                    name: "UiTM Merchandise Store",
+                    programme: "Various Programmes",
+                    programmeCode: "UMS001",
+                    phone: "018-2233445",
+                    address: "Student Mall, Main Campus, UiTM Shah Alam",
+                    faculty: "Student Affairs Department"
+                }
+            },
+            8: {
+                title: "Enterprise Java Programming",
+                category: "Textbooks",
+                condition: "Used",
+                quantity: 2,
+                price: 69.90,
+                datePosted: "2025-12-08",
+                status: "AVAILABLE",
+                description: "Comprehensive Java programming textbook covering advanced topics. Includes practical examples and exercises.",
+                image: "images/book-java.jpg",
+                seller: {
+                    name: "Nazman Bin Abu",
+                    programme: "Software Engineering",
+                    programmeCode: "SE305",
+                    phone: "019-3344556",
+                    address: "Block 1, Kolej Kediaman Meranti, UiTM Shah Alam",
+                    faculty: "Faculty of Computer and Mathematical Sciences"
+                }
+            },
+            9: {
+                title: "Practical C++ Programming",
+                category: "Textbooks",
+                condition: "New",
+                quantity: 4,
+                price: 30.00,
+                datePosted: "2025-12-09",
+                status: "AVAILABLE",
+                description: "Beginner-friendly C++ programming guide with hands-on examples. Covers fundamentals to intermediate concepts.",
+                image: "images/book-cpp.jpg",
+                seller: {
+                    name: "Adrian",
+                    programme: "Computer Science",
+                    programmeCode: "CS250",
+                    phone: "011-4455667",
+                    address: "Block 2, Kolej Kediaman Nilam, UiTM Shah Alam",
+                    faculty: "Faculty of Computer and Mathematical Sciences"
+                }
+            },
+            10: {
+                title: "Casual T-Shirt (UiTM)",
+                category: "Clothing",
+                condition: "New",
+                quantity: 8,
+                price: 25.00,
+                datePosted: "2025-12-10",
+                status: "AVAILABLE",
+                description: "Official UiTM cotton t-shirt. Available in various sizes. Comfortable for daily campus wear.",
+                image: "images/tshirt.avif",
+                seller: {
+                    name: "UiTM Merchandise Store",
+                    programme: "Various Programmes",
+                    programmeCode: "UMS001",
+                    phone: "018-2233445",
+                    address: "Student Mall, Main Campus, UiTM Shah Alam",
+                    faculty: "Student Affairs Department"
+                }
+            },
+            11: {
+                title: "Scientific Calculator",
+                category: "Electronics",
+                condition: "Used",
+                quantity: 1,
+                price: 35.00,
+                datePosted: "2025-12-11",
+                status: "AVAILABLE",
+                description: "Casio scientific calculator with all necessary functions for engineering and science courses.",
+                image: "images/calculator.jpg",
+                seller: {
+                    name: "Phoebe",
+                    programme: "Civil Engineering",
+                    programmeCode: "CE180",
+                    phone: "012-6677889",
+                    address: "Block 4, Kolej Kediaman Melati, UiTM Shah Alam",
+                    faculty: "Faculty of Civil Engineering"
+                }
+            },
+            12: {
+                title: "Desk Organizer",
+                category: "Dorm Essentials",
+                condition: "New",
+                quantity: 3,
+                price: 14.00,
+                datePosted: "2025-12-12",
+                status: "AVAILABLE",
+                description: "Wooden desk organizer with compartments for pens, papers, and stationery. Helps keep study area tidy.",
+                image: "images/desk organizer.avif",
+                seller: {
+                    name: "Syahindah Sakinah",
+                    programme: "Industrial Design",
+                    programmeCode: "AD114",
+                    phone: "013-8899001",
+                    address: "Block 3, Kolej Kediaman Melati, UiTM Shah Alam",
+                    faculty: "Faculty of Art and Design"
+                }
+            }
+        };
+
+        // Helper function to format price (same as in buyerDashboard)
+        function formatPrice(price) {
+            return 'RM ' + price.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+        }
+
+        // 3. Find the product by itemID from URL
+        const product = products[itemID];
+
+        // 4. Update the page with product details
+        if (product) {
+            // Update product details
+            document.getElementById('product-title').textContent = product.title;
+            document.getElementById('product-category').textContent = product.category;
+            document.getElementById('product-condition').textContent = product.condition;
+            document.getElementById('product-status').textContent = product.status;
+            document.getElementById('product-price').textContent = formatPrice(product.price);
+            document.getElementById('product-quantity').textContent = product.quantity;
+            document.getElementById('product-date').textContent = product.datePosted;
+            document.getElementById('product-description').textContent = product.description;
+            document.getElementById('product-image').src = product.image;
+            document.getElementById('product-image-thumb').src = product.image;
+            
+            // Set display elements
+            document.getElementById('product-category-display').textContent = product.category;
+            document.getElementById('product-condition-display').textContent = product.condition;
+            document.getElementById('product-quantity-display').textContent = product.quantity;
+            document.getElementById('product-status-display').textContent = product.status;
+            
+            // Update seller information
+            document.getElementById('seller-name').textContent = product.seller.name;
+            document.getElementById('seller-programme').textContent = product.seller.programme;
+            document.getElementById('seller-programmeCode').textContent = product.seller.programmeCode;
+            document.getElementById('seller-phone').textContent = product.seller.phone;
+            document.getElementById('seller-address').textContent = product.seller.address;
+            document.getElementById('seller-faculty').textContent = product.seller.faculty;
+            
+            // Update page title
+            document.title = `${product.title} | UiTM Marketplace`;
+        } else {
+            // Product not found - show error message
+            document.querySelector('.container').innerHTML = `
+                <div class="text-center py-16">
+                    <div class="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-search text-4xl text-gray-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-600 mb-3">Product Not Found</h3>
+                    <p class="text-gray-500 mb-6">The product you're looking for doesn't exist or has been removed.</p>
+                    <a href="buyerDashboard.html" class="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors font-semibold">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+                    </a>
+                </div>
+            `;
+        }
+
+        // 5. Button actions - UPDATED: NO LOGIN CHECK REQUIRED
+        document.addEventListener('DOMContentLoaded', () => {
+            const addToCartBtn = document.getElementById('add-to-cart-btn');
+            const makePaymentBtn = document.getElementById('make-payment-btn');
+            
+            if (addToCartBtn) {
+                addToCartBtn.addEventListener('click', () => {
+                    // Directly add to cart since user is logged in
+                    if (product) {
+                        // Show success message
+                        addToCartBtn.innerHTML = '<i class="fas fa-check mr-2"></i>Added to Cart!';
+                        addToCartBtn.classList.remove('bg-primary');
+                        addToCartBtn.classList.add('bg-green-600');
+                        addToCartBtn.disabled = true;
+                        
+                        // You can store the cart item in localStorage
+                        const cartItems = JSON.parse(localStorage.getItem('cartItems') || '[]');
+                        
+                        // Check if item already exists in cart
+                        const existingItemIndex = cartItems.findIndex(item => item.id === itemID);
+                        
+                        if (existingItemIndex > -1) {
+                            // Update quantity if item exists
+                            cartItems[existingItemIndex].quantity += 1;
+                        } else {
+                            // Add new item to cart
+                            cartItems.push({
+                                id: itemID,
+                                title: product.title,
+                                price: product.price,
+                                quantity: 1,
+                                image: product.image,
+                                seller: product.seller.name,
+                                condition: product.condition
+                            });
+                        }
+                        
+                        localStorage.setItem('cartItems', JSON.stringify(cartItems));
+                        
+                        // Update cart count in header
+                        const cartCount = document.querySelector('.fa-shopping-cart + span');
+                        if (cartCount) {
+                            cartCount.textContent = cartItems.reduce((total, item) => total + item.quantity, 0);
+                        }
+                        
+                        // Reset button after 2 seconds
+                        setTimeout(() => {
+                            addToCartBtn.innerHTML = '<i class="fas fa-cart-plus"></i> Add to Cart';
+                            addToCartBtn.classList.remove('bg-green-600');
+                            addToCartBtn.classList.add('bg-primary');
+                            addToCartBtn.disabled = false;
+                        }, 2000);
+                    }
+                });
+            }
+            
+            if (makePaymentBtn) {
+                makePaymentBtn.addEventListener('click', () => {
+                    // Directly go to checkout since user is logged in
+                    window.location.href = `checkout.html?itemID=${itemID}`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
